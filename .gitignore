@@ -1,2 +1,5 @@
 # Fichiers système du Mac, à ne jamais publier
 .DS_Store
+
+# Rapport d’audit, à garder en local
+AUDIT.md
