@@ -609,22 +609,27 @@ document.addEventListener('click', function (e) {
      Rejouée à chaque chargement (pratique si le recruteur s'est trompé de langue : il recharge). */
   /* Si l'intro plante (par exemple page chargée dans un onglet caché, de largeur 0), on l'enlève et le site s'affiche quand même */
   try { intro(); } catch (err) {
-    setTimeout(function () { var ib = document.getElementById('intro'); if (ib) ib.remove(); root.style.overflow = ''; startReveal(); }, 0);
+    setTimeout(function () { var ib = document.getElementById('intro'); if (ib) ib.remove(); root.style.overflow = ''; lockPage(false); startReveal(); }, 0);
   }
 
   // Le navigateur ne doit pas remettre l'ancienne position au rechargement
   try { history.scrollRestoration = 'manual'; if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+  // Pendant l'intro, le reste de la page est inactif : le clavier et les lecteurs d'écran restent sur le choix de langue
+  function lockPage(on) { [].forEach.call(document.body.children, function (el) { if (el.id !== 'intro') el.inert = on; }); }
   function intro() {
     var box = document.createElement('div'); box.id = 'intro';
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Choisir la langue / Choose your language');
     box.innerHTML = '<video src="intro-mars.mp4" muted playsinline preload="auto" aria-hidden="true"></video>' +
       '<p class="intro-title"><span>Nils Louvel</span><small>Portfolio</small></p>' +
       '<div class="lang"><button type="button" lang="en" data-lang="en">English</button><span aria-hidden="true">/</span><button type="button" lang="fr" data-lang="fr">Français</button></div>';
+    box.tabIndex = -1; box.style.outline = 'none';
     document.body.appendChild(box); root.style.overflow = 'hidden';
+    lockPage(true); box.focus();
     var v = box.querySelector('video'), done = false, shown = false;
     // Titre puis boutons quand le soleil est levé (4 s) ; tout de suite si la vidéo ne peut pas se lancer
     function show() { if (shown) return; shown = true; box.classList.add('ready'); }
     v.addEventListener('error', show);
+    box.querySelector('.lang').addEventListener('focusin', show);  // au clavier, montrer les boutons tout de suite
     v.addEventListener('timeupdate', function () { if (v.currentTime > 4) show(); });
     if (reduce) {  // mouvement réduit : on affiche directement la dernière image
       v.addEventListener('loadedmetadata', function () { v.currentTime = v.duration - 0.05; });
@@ -639,7 +644,7 @@ document.addEventListener('click', function (e) {
       scrollTo(0, 0);  // arriver tout en haut de la page
       var vu = Math.round(v.currentTime || 0);
       track('language_chosen', { lang: lang, video_secondes: vu, video_vue_en_entier: !!(v.ended || (v.duration && v.currentTime >= v.duration - 0.5)) });
-      box.classList.add('out'); root.style.overflow = '';
+      box.classList.add('out'); root.style.overflow = ''; lockPage(false);
       setTimeout(function () { v.pause(); box.remove(); }, 900);
       startReveal();
     }
