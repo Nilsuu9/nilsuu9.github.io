@@ -471,7 +471,7 @@ section + section { margin-top: 56px; }
         <div class="row-btns"><a class="btn dark" href="https://www.linkedin.com/in/nils-louvel" target="_blank" rel="noopener" data-track="linkedin_opened" data-where="contact"><svg class="i"><use href="#i-in"/></svg>Voir le profil<svg class="i"><use href="#i-arrow"/></svg></a></div></div>
     </div>
     <noscript><p class="foot-note">Activez JavaScript pour afficher mon e-mail et mon téléphone, ou écrivez-moi sur LinkedIn.</p></noscript>
-    <p class="foot-note">Nils Louvel, Caen. Construit avec l'aide de Claude Code.<br>Vidéo d'intro : données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0.<br>© 2026 Nils Louvel. Tous droits réservés.</p>
+    <p class="foot-note">Nils Louvel, Caen. Construit avec l'aide de Claude Code.<br>Vidéo d'intro : données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0.<br>© 2026 Nils Louvel. Tous droits réservés.<br><a href="mentions-legales/">Mentions légales et confidentialité</a></p>
   </section>
 </main>
 
@@ -793,7 +793,8 @@ document.addEventListener('click', function (e) {
     'Téléphone': 'Phone', 'Appeler': 'Call', 'Voir le profil': 'View profile',
     "Nils Louvel, Caen. Construit avec l'aide de Claude Code.": 'Nils Louvel, Caen, France. Built with the help of Claude Code.',
     "Vidéo d'intro : données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0.": 'Intro video: Mars data from NASA (MOLA, Viking), Jaanga CC BY 4.0.',
-    '© 2026 Nils Louvel. Tous droits réservés.': '© 2026 Nils Louvel. All rights reserved.'
+    '© 2026 Nils Louvel. Tous droits réservés.': '© 2026 Nils Louvel. All rights reserved.',
+    'Mentions légales et confidentialité': 'Legal notice and privacy'
   };
   if (OFFRE) {
     var accEl = document.getElementById('accroche');
@@ -816,6 +817,7 @@ document.addEventListener('click', function (e) {
     document.title = 'Nils Louvel · ' + (OFFRE && OFFRE.poste_en ? OFFRE.poste_en : 'B2B Business Developer') + ', work-study';
     // La page projets s'ouvre aussi en anglais : projets/#crm devient projets/?lang=en#crm
     document.querySelectorAll('a[href^="projets/"]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace('projets/', 'projets/?lang=en')); });
+    document.querySelector('a[href="mentions-legales/"]').hash = 'en';
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
       var v = n.nodeValue, k = v.trim().replace(/\s+/g, ' ');

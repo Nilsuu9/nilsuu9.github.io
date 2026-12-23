@@ -265,7 +265,7 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
       <div class="foot reveal" style="--d:.28s"><div><b>km + D+/100</b> <span>le calcul du km-effort</span></div><div class="tags"><span class="cat">Vibe coding</span><span>Appli web</span><span>HTML</span><span>JavaScript</span><span>GPX</span><span>Supabase</span></div></div>
     </div>
   </section>
-  <p class="copy">© 2026 Nils Louvel. Tous droits réservés.</p>
+  <p class="copy">© 2026 Nils Louvel. Tous droits réservés.<br><a href="../mentions-legales/">Mentions légales et confidentialité</a></p>
 </main>
 
 <script>
@@ -318,11 +318,13 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
     "L'effort en km-effort et la nourriture à emporter": 'Effort in effort-km, and the food to bring',
     'Plusieurs sorties, avec un compte pour les retrouver': 'Several trips, with an account to find them again',
     '© 2026 Nils Louvel. Tous droits réservés.': '© 2026 Nils Louvel. All rights reserved.',
+    'Mentions légales et confidentialité': 'Legal notice and privacy',
     'km + D+/100': 'km + gain/100', 'le calcul du km-effort': 'the effort-km formula'
   };
   if (new URLSearchParams(location.search).get('lang') === 'en') {
     document.documentElement.lang = 'en';
     document.title = 'Projects · Nils Louvel';
+    document.querySelector('.copy a').hash = 'en';
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
       var v = n.nodeValue, k = v.trim().replace(/\s+/g, ' ');
