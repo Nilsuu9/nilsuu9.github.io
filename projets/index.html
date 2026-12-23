@@ -50,6 +50,8 @@ body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(-
 h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; }
+::selection { background: color-mix(in srgb, var(--accent) 40%, transparent); color: #fff; }
+html { scrollbar-color: rgba(255,255,255,.22) var(--bg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
@@ -112,33 +114,30 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
 .proj { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(96px + env(safe-area-inset-top)) 0 40px; }
 .panel { width: 100%; border-radius: 34px; padding: 34px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
-  background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); white-space: nowrap; }
-.chip.grey { background: var(--line); color: var(--muted); }
-.kicker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.panel h1 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.02; margin-top: 14px; }
-.panel h2 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.05; margin-top: 14px; }
+.panel h1 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.02; }
+.panel h2 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.05; }
 .lead { color: var(--muted); max-width: 64ch; margin-top: 14px; font-size: 17px; }
-.grid { display: grid; gap: 16px; margin-top: 28px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
-.card h3 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.card h3 .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+.grid { display: grid; gap: 20px 28px; margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+/* Colonnes posées directement sur le panneau (pas de boîte dans la boîte), séparées par un filet en haut */
+.col { padding-top: 18px; border-top: 1px solid var(--line); }
+.col h3 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.col h3 .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
   background: color-mix(in srgb, var(--accent) 16%, transparent); }
-.card p, .card li { color: var(--muted); font-size: 15px; }
-.card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
-.card li::marker { color: var(--accent); }
+.col p, .col li { color: var(--muted); font-size: 15px; }
+.col ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.col li::marker { color: var(--accent); }
 .foot { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 22px;
   padding: 16px 18px; border-radius: var(--r-md); background: var(--line); }
 .foot b { font: 700 clamp(26px, 3vw, 34px)/1 var(--display); color: var(--accent-2); }
 .foot span { color: var(--muted); font-size: 14px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags .cat { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: transparent; color: var(--accent); }
 .tags span { padding: 6px 13px; border-radius: 999px; font-size: 13.5px; background: var(--glass-strong); border: 1px solid var(--glass-border); }
-.btn { min-height: 46px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 18px;
-  font: 600 14.5px var(--display); text-decoration: none; border: 1px solid transparent; background: var(--cta); color: var(--cta-ink); transition: transform .2s; }
-.btn:hover { transform: translateY(-2px); }
-.intro-list { display: grid; gap: 10px; margin-top: 28px; }
-.intro-list a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r-lg); text-decoration: none;
-  background: var(--glass-strong); border: 1px solid var(--glass-border); transition: transform .25s, background .25s; }
-.intro-list a:hover { transform: translateX(4px); background: rgba(255,255,255,.1); }
+.intro-list { display: grid; margin-top: 32px; border-top: 1px solid var(--line); }
+.intro-list a { display: flex; align-items: center; gap: 14px; padding: 18px 12px; min-height: 56px; border-bottom: 1px solid var(--line); text-decoration: none;
+  transition: background .25s, padding .35s cubic-bezier(.2,.8,.2,1); }
+.intro-list a:hover { padding-left: 18px; background: rgba(255,255,255,.04); }
+.intro-list a::after { content: ""; width: 8px; height: 8px; flex: none; border: solid var(--muted); border-width: 1.8px 1.8px 0 0; transform: rotate(45deg); margin: 0 6px 0 4px; }
 .intro-list .sw { width: 14px; height: 14px; border-radius: 50%; flex: none; }
 .intro-list b { font-family: var(--display); }
 .intro-list span { color: var(--muted); font-size: 14px; margin-left: auto; text-align: right; }
@@ -147,7 +146,7 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
 .dock { position: fixed; z-index: 20; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
   border-radius: 999px; padding: 6px; display: flex; gap: 2px; max-width: calc(100% - 20px); }
 .dock a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 56px; min-height: 48px;
-  padding: 4px 10px; border-radius: 999px; text-decoration: none; color: var(--muted); font-size: 10.5px; font-weight: 500; transition: background .3s, color .3s; }
+  padding: 4px 10px; border-radius: 999px; text-decoration: none; color: var(--muted); font-size: 10.5px; font-weight: 500; white-space: nowrap; transition: background .3s, color .3s; }
 .dock a.on { background: var(--glass-strong); color: var(--fg); box-shadow: inset 0 1px 0 var(--glass-shine); }
 .dock a.on svg { color: var(--accent); }
 
@@ -165,8 +164,9 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
   .now { display: none; }
   .panel { padding: 22px 16px; border-radius: 26px; }
   main { width: calc(100% - 16px); }
-  .proj { padding-bottom: 96px; }
-  .copy { margin-top: -64px; }
+  /* Sur téléphone, les projets sont plus hauts que l'écran : pas de hauteur minimum, sinon de grands vides entre eux */
+  .proj { min-height: 0; padding: 20px 0; }
+  .proj:first-child { padding-top: calc(84px + env(safe-area-inset-top)); }
   .intro-list span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -208,7 +208,6 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
 <main>
   <section class="proj" id="intro" data-p="intro" data-name="Construit avec Claude" data-short="Intro" data-icon="i-spark">
     <div class="panel glass">
-      <div class="kicker reveal"><span class="chip">3 projets</span><span class="chip grey">Faits avec Claude</span></div>
       <h1 class="reveal" style="--d:.06s">Des outils nés d'un vrai besoin</h1>
       <p class="lead reveal" style="--d:.12s">Je ne code pas pour coder. Chaque projet est parti d'un problème que j'avais moi-même, et je l'ai construit avec Claude pour le régler. Pour chacun : le besoin de départ, à qui il sert, et ce qu'il fait.</p>
       <div class="intro-list">
@@ -221,52 +220,49 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
 
   <section class="proj" id="crm" data-p="crm" data-name="Suivi de candidatures" data-short="CRM" data-icon="i-pipe">
     <div class="panel glass">
-      <div class="kicker reveal"><span class="chip">Mini-CRM</span><span class="chip grey">Site web</span></div>
       <h2 class="reveal" style="--d:.06s">Suivi de candidatures</h2>
       <p class="lead reveal" style="--d:.12s">Un site avec un pipeline, une base de 58 entreprises caennaises et une veille quotidienne des offres.</p>
       <div class="grid">
-        <div class="card reveal" style="--d:.16s"><h3><span class="ico"><svg class="i"><use href="#i-target"/></svg></span>Le besoin</h3>
+        <div class="col reveal" style="--d:.16s"><h3><span class="ico"><svg class="i"><use href="#i-target"/></svg></span>Le besoin</h3>
           <p>En cherchant une alternance, j'avais des dizaines d'entreprises à contacter. Je perdais le fil : qui j'avais appelé, qui avait répondu, quelles offres venaient de sortir.</p></div>
-        <div class="card reveal" style="--d:.2s"><h3><span class="ico"><svg class="i"><use href="#i-users"/></svg></span>Pour qui</h3>
+        <div class="col reveal" style="--d:.2s"><h3><span class="ico"><svg class="i"><use href="#i-users"/></svg></span>Pour qui</h3>
           <p>Pour moi d'abord, puis pour tout étudiant qui cherche une alternance. C'est la même logique qu'un CRM commercial : des prospects, des étapes, des suivis.</p></div>
-        <div class="card reveal" style="--d:.24s"><h3><span class="ico"><svg class="i"><use href="#i-tool"/></svg></span>Ce qu'il fait</h3>
+        <div class="col reveal" style="--d:.24s"><h3><span class="ico"><svg class="i"><use href="#i-tool"/></svg></span>Ce qu'il fait</h3>
           <ul><li>Un pipeline par étape, du premier contact à l'entretien</li><li>Une base de 58 entreprises de Caen</li><li>Une veille quotidienne des nouvelles offres</li></ul></div>
       </div>
-      <div class="foot reveal" style="--d:.28s"><div><b>58</b> <span>entreprises suivies</span></div><div class="tags"><span>Pipeline</span><span>Veille</span><span>Claude</span></div></div>
+      <div class="foot reveal" style="--d:.28s"><div><b>58</b> <span>entreprises suivies</span></div><div class="tags"><span class="cat">Mini-CRM</span><span>Site web</span><span>Pipeline</span><span>Veille</span><span>Claude</span></div></div>
     </div>
   </section>
 
   <section class="proj" id="relances" data-p="relances" data-name="Relances à J+10" data-short="Relances" data-icon="i-clock">
     <div class="panel glass">
-      <div class="kicker reveal"><span class="chip">Automatisation</span><span class="chip grey">Excel</span></div>
       <h2 class="reveal" style="--d:.06s">Relances à J+10</h2>
       <p class="lead reveal" style="--d:.12s">Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.</p>
       <div class="grid">
-        <div class="card reveal" style="--d:.16s"><h3><span class="ico"><svg class="i"><use href="#i-target"/></svg></span>Le besoin</h3>
+        <div class="col reveal" style="--d:.16s"><h3><span class="ico"><svg class="i"><use href="#i-target"/></svg></span>Le besoin</h3>
           <p>Une candidature sans relance, c'est souvent une candidature perdue. Je voulais savoir chaque matin qui relancer, sans tout recompter à la main.</p></div>
-        <div class="card reveal" style="--d:.2s"><h3><span class="ico"><svg class="i"><use href="#i-users"/></svg></span>Pour qui</h3>
+        <div class="col reveal" style="--d:.2s"><h3><span class="ico"><svg class="i"><use href="#i-users"/></svg></span>Pour qui</h3>
           <p>Pour les candidats, et pour un commercial ou une petite équipe qui n'a pas encore de CRM mais doit tenir une cadence de relance.</p></div>
-        <div class="card reveal" style="--d:.24s"><h3><span class="ico"><svg class="i"><use href="#i-tool"/></svg></span>Ce qu'il fait</h3>
+        <div class="col reveal" style="--d:.24s"><h3><span class="ico"><svg class="i"><use href="#i-tool"/></svg></span>Ce qu'il fait</h3>
           <ul><li>Un statut en couleur pour chaque contact</li><li>La date de relance calculée toute seule, 10 jours après l'envoi</li><li>Les relances du jour visibles d'un coup d'œil</li></ul></div>
       </div>
-      <div class="foot reveal" style="--d:.28s"><div><b>J+10</b> <span>relance automatique</span></div><div class="tags"><span>Excel</span><span>Formules</span><span>Claude</span></div></div>
+      <div class="foot reveal" style="--d:.28s"><div><b>J+10</b> <span>relance automatique</span></div><div class="tags"><span class="cat">Automatisation</span><span>Excel</span><span>Formules</span><span>Claude</span></div></div>
     </div>
   </section>
 
   <section class="proj" id="rando" data-p="rando" data-name="Sac &amp; Dénivelé" data-short="Rando" data-icon="i-route">
     <div class="panel glass">
-      <div class="kicker reveal"><span class="chip">Vibe coding</span><span class="chip grey">Appli web</span></div>
       <h2 class="reveal" style="--d:.06s">Sac &amp; Dénivelé</h2>
       <p class="lead reveal" style="--d:.12s">Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.</p>
       <div class="grid">
-        <div class="card reveal" style="--d:.16s"><h3><span class="ico"><svg class="i"><use href="#i-target"/></svg></span>Le besoin</h3>
+        <div class="col reveal" style="--d:.16s"><h3><span class="ico"><svg class="i"><use href="#i-target"/></svg></span>Le besoin</h3>
           <p>Avant un raid en montagne, je jonglais entre une liste papier, une appli de carte et des calculs de tête. Je voulais tout préparer au même endroit et savoir combien pèse mon sac.</p></div>
-        <div class="card reveal" style="--d:.2s"><h3><span class="ico"><svg class="i"><use href="#i-users"/></svg></span>Pour qui</h3>
+        <div class="col reveal" style="--d:.2s"><h3><span class="ico"><svg class="i"><use href="#i-users"/></svg></span>Pour qui</h3>
           <p>Pour les randonneurs qui préparent une sortie de plusieurs jours, seuls ou en groupe, et qui veulent un sac ni trop lourd ni trop léger.</p></div>
-        <div class="card reveal" style="--d:.24s"><h3><span class="ico"><svg class="i"><use href="#i-tool"/></svg></span>Ce qu'il fait</h3>
+        <div class="col reveal" style="--d:.24s"><h3><span class="ico"><svg class="i"><use href="#i-tool"/></svg></span>Ce qu'il fait</h3>
           <ul><li>Une checklist du sac avec le poids total</li><li>L'import d'un fichier GPX, le tracé et le profil de dénivelé</li><li>L'effort en km-effort et la nourriture à emporter</li><li>Plusieurs sorties, avec un compte pour les retrouver</li></ul></div>
       </div>
-      <div class="foot reveal" style="--d:.28s"><div><b>km + D+/100</b> <span>le calcul du km-effort</span></div><div class="tags"><span>HTML</span><span>JavaScript</span><span>GPX</span><span>Supabase</span></div></div>
+      <div class="foot reveal" style="--d:.28s"><div><b>km + D+/100</b> <span>le calcul du km-effort</span></div><div class="tags"><span class="cat">Vibe coding</span><span>Appli web</span><span>HTML</span><span>JavaScript</span><span>GPX</span><span>Supabase</span></div></div>
     </div>
   </section>
   <p class="copy">© 2026 Nils Louvel. Tous droits réservés.</p>
@@ -283,7 +279,7 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
      Même principe que l'accueil : phrase française exacte à gauche, anglais à droite. */
   var EN = {
     'Projets': 'Projects', 'Retour au portfolio': 'Back to portfolio',
-    'Construit avec Claude': 'Built with Claude', '3 projets': '3 projects', 'Faits avec Claude': 'Made with Claude',
+    'Construit avec Claude': 'Built with Claude',
     "Des outils nés d'un vrai besoin": 'Tools born from a real need',
     "Je ne code pas pour coder. Chaque projet est parti d'un problème que j'avais moi-même, et je l'ai construit avec Claude pour le régler. Pour chacun : le besoin de départ, à qui il sert, et ce qu'il fait.":
       "I don't code for the sake of it. Each project started from a problem I had myself, and I built it with Claude to solve it. For each one: the original need, who it's for, and what it does.",
