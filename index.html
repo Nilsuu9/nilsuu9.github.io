@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; connect-src 'self' https://*.umami.is https://*.umami.dev; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nils Louvel · Business Developer en alternance</title>
@@ -497,9 +497,10 @@ section + section { margin-top: 56px; }
 </dialog>
 
 <script>
-/* Statistiques (Umami, sans cookie). Coller ici l'identifiant du site créé sur cloud.umami.is.
-   Tant que c'est vide, rien n'est envoyé. */
-var UMAMI_ID = 'd90f757d-edb5-46a6-bb3c-e96d29ffdb75';
+/* Statistiques (Umami) : désactivées. Tant que UMAMI_ID est vide, rien n'est envoyé.
+   Avant de les réactiver : informer les visiteurs, proposer un refus et remettre
+   https://cloud.umami.is (script-src) et https://*.umami.is (connect-src) dans la CSP en haut de la page. */
+var UMAMI_ID = '';
 
 /* Coordonnées : écrites ici en morceaux et assemblées au chargement, pour que les robots
    qui récupèrent les e-mails et numéros dans le code des pages ne les trouvent pas. */
@@ -516,16 +517,12 @@ var UMAMI_ID = 'd90f757d-edb5-46a6-bb3c-e96d29ffdb75';
   });
 })();
 
-/* Lien perso par candidature : nilsuu9.github.io/?ref=nom-entreprise
-   Le nom est gardé pendant la visite et ajouté à chaque événement envoyé à Umami. */
+/* Lien perso par candidature : nilsuu9.github.io/?ref=code
+   Le code sert seulement à adapter la page. Il n'est ni enregistré, ni envoyé à un outil de statistiques. */
 var REF = (function () {
   try {
-    var r = new URLSearchParams(location.search).get('ref');
-    if (r) {
-      r = r.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9_-]/g, '-').slice(0, 40);
-      sessionStorage.setItem('ref', r);
-    } else r = sessionStorage.getItem('ref');
-    return r || '';
+    return (new URLSearchParams(location.search).get('ref') || '').toLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9_-]/g, '-').slice(0, 40);
   } catch (e) { return ''; }
 })();
 
@@ -533,6 +530,7 @@ var REF = (function () {
    Le lien nilsuu9.github.io/?ref=nom affiche le poste, l'accroche et les missions de cette entreprise.
    Pour ajouter une entreprise : copier le bloc « demo », remplacer « demo » par le nom utilisé dans le lien
    (minuscules, tirets, sans accents), modifier les textes, puis republier le site.
+   Attention : ce tableau est public, même après suppression (historique Git).
    Un champ absent garde le texte par défaut du site. Sans accroche, le poste est inséré dans l'accroche par défaut. */
 var OFFRES = {
   'demo': {
@@ -550,7 +548,7 @@ var OFFRES = {
     ]
   }
 };
-var OFFRE = (REF && OFFRES[REF]) || null;
+var OFFRE = Object.prototype.hasOwnProperty.call(OFFRES, REF) ? OFFRES[REF] : null;
 (function appliquerOffre() {
   if (!OFFRE) return;
   try {
@@ -575,9 +573,9 @@ var OFFRE = (REF && OFFRES[REF]) || null;
 /* Les événements envoyés avant le chargement d'Umami sont mis en attente, puis envoyés */
 var trackQueue = [];
 function track(name, data) {
+  if (!UMAMI_ID) return;
   try {
     data = data || {};
-    if (REF) data.ref = REF;
     if (window.umami && window.umami.track) window.umami.track(name, data);
     else trackQueue.push([name, data]);
   } catch (e) {}
@@ -585,12 +583,9 @@ function track(name, data) {
 if (UMAMI_ID) {
   var s = document.createElement('script');
   s.defer = true; s.src = 'https://cloud.umami.is/script.js'; s.dataset.websiteId = UMAMI_ID;
+  s.dataset.excludeSearch = 'true';  // ne jamais envoyer le ?ref= de l'adresse
   s.onload = function () {
     try {
-      if (REF) {
-        if (window.umami.identify) window.umami.identify({ ref: REF });
-        window.umami.track('visite_lien_perso', { ref: REF });
-      }
       trackQueue.splice(0).forEach(function (e) { window.umami.track(e[0], e[1]); });
     } catch (e) {}
   };
