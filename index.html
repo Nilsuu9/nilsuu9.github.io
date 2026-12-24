@@ -16,9 +16,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-/* Mise en page : fond flou fixe (taches de couleur + courbes de niveau), barre du haut en verre,
-   rail d'icônes à gauche (ordinateur), un grand panneau en verre qui contient toutes les sections,
-   et un dock en bas pour naviguer sur téléphone. */
+/* Mise en page : ciel étoilé fixe, ouverture sur l'horizon de Mars, barre du haut en verre,
+   rail d'icônes à gauche (ordinateur) et dock en bas pour naviguer sur téléphone. */
 /* Thème unique : espace sombre. Les nébuleuses colorées passent derrière le verre pour lui donner de la profondeur. */
 :root {
   /* Palette tirée de la vidéo d'intro : ciel noir chaud, rouille de Mars, sable, soleil blanc chaud */
@@ -30,12 +29,12 @@
   --glass-shine: rgba(255, 255, 255, 0.2);
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   --fg: #F7EEE6; --muted: #B8A496; --line: rgba(255, 255, 255, 0.09);
-  --teal: #E2783F; --teal-ink: #FFFFFF; --orange: #F2C49B;
-  --dark-card: #0E0806; --dark-ink: #F7EEE6;
+  --teal: #E2783F; --orange: #F2C49B;
   --cta: #FFF3E6; --cta-ink: #1A0C06;
   --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-  --r-xl: 28px; --r-lg: 20px; --r-md: 14px;
+  --r-xl: 28px; --r-md: 14px;
+  --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1);
   color-scheme: dark;
 }
 
@@ -81,18 +80,10 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 #intro .lang button:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
 #intro .lang span { color: var(--fg); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
 
-/* Verre liquide : flou + reflet en haut + halo qui suit le pointeur */
+/* Verre : seulement pour ce qui flotte au-dessus de la page (barre, rail, dock, fenêtre) */
 .glass { position: relative; background: var(--glass); border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
   box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 -1px 0 rgba(255,255,255,0.08), var(--shadow); }
-.card { position: relative; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: var(--r-lg);
-  box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 18px rgba(0,0,0,0.05); padding: 20px;
-  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
-.glass::before, .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -30%), rgba(255,255,255,0.07), transparent 65%);
-  opacity: 0; transition: opacity .3s; }
-.glass:hover::before, .card:hover::before { opacity: 1; }
-.lift:hover { transform: translateY(-5px); box-shadow: inset 0 1px 0 var(--glass-shine), 0 16px 34px rgba(0,0,0,0.1); }
 
 /* Barre du haut */
 .topbar { position: fixed; z-index: 20; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
@@ -103,14 +94,12 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 .who small { display: block; font: 400 12px var(--body); color: var(--muted); }
 .status { margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 999px;
   background: var(--glass-strong); border: 1px solid var(--glass-border); font-size: 14px; color: var(--muted); }
-.orb { width: 22px; height: 22px; border-radius: 50%; flex: none;
-  background: conic-gradient(from 0deg, #E2783F, #FFF3E6, #F2C49B, #E2783F); animation: spin 6s linear infinite; box-shadow: 0 0 12px rgba(226,120,63,.6); }
-@keyframes spin { to { transform: rotate(360deg); } }
+.orb { width: 10px; height: 10px; margin-left: 6px; border-radius: 50%; flex: none; background: var(--orange); }
 
 /* Rail d'icônes (ordinateur) */
 .rail { position: fixed; z-index: 15; left: max(18px, env(safe-area-inset-left)); top: 50%; transform: translateY(-50%);
   box-sizing: border-box; width: 60px; overflow: hidden; border-radius: 30px; padding: 8px; display: none; flex-direction: column; gap: 6px;
-  transition: width .35s cubic-bezier(.2,.8,.2,1); }
+  transition: width .28s var(--ease-out); }
 /* Au survol (ou au clavier), le rail s'élargit et laisse voir les noms, coupés jusque-là */
 .rail:hover, .rail:focus-within { width: 200px; }
 .rail a { display: flex; align-items: center; gap: 14px; height: 42px; padding-left: 12px; border-radius: 21px; color: var(--muted); text-decoration: none; transition: background .25s, color .25s; }
@@ -119,129 +108,136 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 .rail a span { white-space: nowrap; font-size: 14px; font-weight: 500; opacity: 0; transition: opacity .25s; }
 .rail:hover a span, .rail:focus-within a span { opacity: 1; }
 
-/* Grand panneau */
-.panel { width: min(1240px, calc(100% - 24px)); margin: calc(92px + env(safe-area-inset-top)) auto 120px; border-radius: 34px; padding: 34px; }
-section { scroll-margin-top: 100px; }
-section + section { margin-top: 56px; }
-.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 20px; margin-bottom: 20px; }
-.sec-head h2 { font-size: clamp(24px, 3vw, 32px); }
-.sec-head p { color: var(--muted); max-width: 56ch; }
-.hello h1 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.02; }
-.hello p { color: var(--muted); max-width: 62ch; margin-top: 12px; font-size: 17px; }
-.label { font-size: 13px; color: var(--muted); }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
-  background: rgba(226,120,63,0.14); color: var(--teal); white-space: nowrap; }
-.chip.orange { background: rgba(242,196,155,0.12); color: var(--orange); }
-.chip.grey { background: var(--line); color: var(--muted); }
+/* Ouverture : la dernière image de la vidéo d'intro reste en fond, le texte est posé dans le ciel */
+main { width: min(1200px, calc(100% - 48px)); margin: 0 auto 120px; }
+.hero { position: relative; min-height: 100svh; padding: calc(clamp(120px, 19svh, 200px) + env(safe-area-inset-top)) 0 0; }
+.mars { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: 100svh; transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(transparent 68%, var(--bg) 96%), url(mars-horizon.jpg) 58% 50% / cover; }
+.hero h1 { font-size: clamp(44px, 7.4vw, 96px); line-height: .98; letter-spacing: -0.035em; }
+.hero #accroche { max-width: 44ch; margin-top: 22px; font-size: clamp(17px, 1.4vw, 19px); }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn { min-height: 46px; white-space: nowrap; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 20px;
+  font: 600 14.5px var(--display); text-decoration: none; cursor: pointer; border: 1px solid var(--glass-border); background: rgba(24, 15, 11, .72);
+  transition: transform .16s var(--ease-out), background .2s ease; }
+.btn.dark { background: var(--cta); color: var(--cta-ink); border-color: transparent; }
+.btn:active, #intro .lang button:active { transform: scale(.97); }
 
-/* Rangée du haut */
-.top-grid { display: grid; gap: 18px; margin-top: 30px; grid-template-columns: minmax(0, 1fr); }
-.profile-card { display: flex; flex-direction: column; gap: 14px; }
-.profile-card .big { font: 700 clamp(26px, 3vw, 32px)/1.1 var(--display); }
-.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.btn { min-height: 46px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px;
-  font: 600 14.5px var(--display); text-decoration: none; cursor: pointer; border: 1px solid var(--glass-border); background: var(--glass-strong);
-  transition: transform .2s; }
-.btn:hover { transform: translateY(-2px); }
-.btn.dark { background: var(--cta); color: var(--cta-ink); border-color: transparent; box-shadow: 0 0 24px rgba(255, 243, 230, 0.15); }
-.minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 12px; border-radius: var(--r-md); background: var(--line); }
-.minis div { min-width: 0; }
-.minis b { display: block; font: 700 17px var(--display); }
-.minis span { font-size: 12.5px; color: var(--muted); }
+/* Titres et textes communs */
+section { scroll-margin-top: 104px; }
+section + section { margin-top: clamp(88px, 12vw, 152px); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 32px; }
+.sec-head h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.03em; }
+.sec-head p { color: var(--muted); max-width: 48ch; }
+.label { font-size: 14px; color: var(--muted); }
 
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.stat { display: flex; flex-direction: column; gap: 6px; padding: 18px; min-height: 150px; }
-.stat b { font: 700 clamp(28px, 3.4vw, 38px)/1 var(--display); font-variant-numeric: tabular-nums; margin-top: auto; }
-.stat p { font-size: 13.5px; color: var(--muted); }
-.stat.teal { background: linear-gradient(150deg, #C4582A, #6A2810); color: var(--teal-ink); border-color: rgba(255,255,255,.35); }
-.stat.teal p, .stat.teal .label { color: rgba(255,255,255,.82); }
-.stat.teal .chip { background: rgba(255,255,255,.2); color: #fff; }
+/* Poste visé */
+.profile-card { display: grid; gap: 24px 64px; margin-top: clamp(40px, 6vw, 80px); }
+.profile-card .big { font: 700 clamp(30px, 3.8vw, 48px)/1.06 var(--display); letter-spacing: -0.025em; margin-top: 6px; text-wrap: balance; }
+.profile-card p { max-width: 58ch; }
+.minis { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 20px; }
+.minis b { font: 700 20px var(--display); margin-right: 8px; }
+.minis span { font-size: 14px; color: var(--muted); }
 
-/* Profil de dénivelé */
-.chart-card { display: flex; flex-direction: column; gap: 10px; }
-.profile { position: relative; height: 200px; margin: 8px 6px 0; }
+/* Profil de dénivelé : la pièce centrale, en pleine largeur. La ligne se trace une fois, puis les points apparaissent. */
+.chart-card { margin-top: clamp(64px, 9vw, 112px); }
+.chart-card h2 { font-size: clamp(26px, 3vw, 36px); }
+.chart-card .label { display: block; margin-top: 6px; }
+.profile { position: relative; height: clamp(230px, 32vw, 400px); margin-top: 28px; }
 .profile svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.profile .ridge { fill: none; stroke: var(--teal); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.profile .ridge { fill: none; stroke: var(--teal); stroke-width: 3; vector-effect: non-scaling-stroke; }
 .profile .mass { fill: url(#massGrad); }
-.profile .grid line { stroke: var(--line); stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
-.wp { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; display: grid; place-items: center;
+.wp { position: absolute; transform: translate(-50%, -50%); width: 48px; height: 48px; display: grid; place-items: center;
   background: none; border: 0; padding: 0; cursor: pointer; }
-.wp i { width: 16px; height: 16px; border-radius: 50%; background: var(--glass-strong); border: 3px solid var(--teal); transition: transform .2s, background .2s; }
-.wp.summit i { border-color: var(--orange); border-style: dashed; }
-.wp:hover i { transform: scale(1.25); }
-.wp[aria-pressed="true"] i { background: var(--teal); transform: scale(1.35); }
+.wp i { width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--teal); transition: transform .2s var(--ease-out), background .2s ease; }
+.wp span { position: absolute; bottom: 46px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 14px var(--display); color: var(--muted); transition: color .2s ease; }
+.wp.summit i { border-color: var(--orange); }
+.wp.summit span { left: auto; right: 0; transform: none; }
+.wp:first-of-type span { left: 6px; transform: none; }
+.wp[aria-pressed="true"] i { background: var(--teal); transform: scale(1.4); }
+.wp[aria-pressed="true"] span { color: var(--fg); }
 .wp.summit[aria-pressed="true"] i { background: var(--orange); }
-.caption { min-height: 64px; padding: 12px 14px; border-radius: var(--r-md); background: var(--line); }
-.caption b { font-family: var(--display); }
-.caption span { display: block; font-size: 13.5px; color: var(--muted); }
+.caption { min-height: 56px; margin-top: 20px; }
+.caption b { font: 700 20px var(--display); }
+.caption span { display: block; color: var(--muted); }
+.js .chart-card:not(.in) .profile svg { clip-path: inset(-20px 100% -20px -20px); }
+.js .chart-card .profile svg { clip-path: inset(-20px); transition: clip-path 1.6s var(--ease-in-out); }
+.js .chart-card .wp { transition: opacity .35s var(--ease-out); transition-delay: calc(.25s + var(--n) * .24s); }
+.js .chart-card:not(.in) .wp { opacity: 0; }
 
-/* Tableau des expériences */
-.table { padding: 8px; }
-.thead, .row > summary { display: grid; grid-template-columns: 120px minmax(0, 1.5fr) minmax(0, 1.3fr) 100px 120px 28px; gap: 14px; align-items: center; padding: 12px 14px; }
-.thead { font-size: 12.5px; color: var(--muted); border-radius: var(--r-md); background: var(--line); }
-.row { border-bottom: 1px solid var(--line); }
-.row:last-child { border-bottom: 0; }
-.row > summary { list-style: none; cursor: pointer; border-radius: var(--r-md); transition: background .2s; }
+/* Chiffres : posés sur le fond, le plus fort en plus grand */
+.stats { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 0 40px; margin-top: clamp(56px, 7vw, 88px); }
+/* Trois rangées communes : nombres, phrases et entreprises restent alignés */
+.stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.stat b { display: block; align-self: end; font: 700 clamp(34px, 4vw, 52px)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat:first-child b { font-size: clamp(60px, 8.6vw, 112px); color: var(--teal); }
+.stat p { margin-top: 10px; font-size: 15px; max-width: 24ch; }
+.stat > span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+/* Expériences */
+.thead, .row > summary { display: grid; grid-template-columns: 150px minmax(0, 1.5fr) minmax(0, 1.2fr) 100px 90px 24px; gap: 16px; align-items: center; padding: 20px 16px; }
+.thead { font-size: 13px; color: var(--muted); padding-block: 0 12px; }
+.row { border-top: 1px solid var(--line); }
+.row > summary { list-style: none; cursor: pointer; border-radius: var(--r-md); transition: background .2s ease; }
 .row > summary::-webkit-details-marker { display: none; }
-.row > summary:hover { background: var(--line); }
-.row .yr { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
-.row .job { font-weight: 700; }
-.row .place { color: var(--muted); font-size: 14px; }
-.row .chev { transition: transform .25s; color: var(--muted); }
+.row .yr { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 15px; }
+.row .job { font: 600 19px/1.25 var(--display); }
+.row .place, .row .type, .row .st { color: var(--muted); font-size: 15px; }
+.row .chev { transition: transform .25s var(--ease-out); color: var(--muted); }
 .row[open] .chev { transform: rotate(90deg); }
-.row ul { margin: 0 0 14px; padding: 4px 14px 4px 152px; display: grid; gap: 6px; }
+.row ul { margin: 0; padding: 4px 16px 24px 200px; display: grid; gap: 8px; max-width: 86ch; }
 .row li::marker { color: var(--teal); }
-.row.next .job { color: var(--orange); }
+.row.next .job, .row.next .st { color: var(--orange); }
+/* Ouverture douce des lignes, là où le navigateur sait le faire ; ailleurs elles s'ouvrent d'un coup */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .row::details-content { height: 0; overflow: clip; opacity: 0; transition: height .28s var(--ease-out), opacity .28s ease, content-visibility .28s allow-discrete; }
+  .row[open]::details-content { height: auto; opacity: 1; }
+}
 
-/* Projets */
-.projects { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
-.proj { text-decoration: none; min-height: 230px; display: flex; flex-direction: column; gap: 10px; padding: 22px; }
-.proj h3 { font-size: 21px; }
-.proj p { font-size: 15px; color: var(--muted); }
-.proj .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font: 600 13px var(--display); letter-spacing: .06em; }
-.proj.dark { background: var(--dark-card); color: var(--dark-ink); border-color: rgba(255,255,255,.08); }
-.proj.dark p { color: rgba(244,241,236,.7); }
-.proj.dark .chip { background: rgba(255,255,255,.12); color: var(--dark-ink); }
-.proj.teal { background: linear-gradient(150deg, #C4582A, #6A2810); color: #fff; border-color: rgba(255,255,255,.3); }
-.proj.teal p { color: rgba(255,255,255,.82); }
-.proj.teal .chip { background: rgba(255,255,255,.2); color: #fff; }
-.dots { display: flex; }
-.dots i { width: 22px; height: 22px; border-radius: 50%; background: #E2783F; }
-.dots i + i { margin-left: -8px; background: #F3D9B1; opacity: .9; }
+/* Projets : un grand, deux petits. Chacun a la couleur de sa page de détail. */
+.projects { display: grid; gap: 16px; grid-template-columns: 1.25fr 1fr; }
+.proj { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 270px; padding: 28px; border-radius: var(--r-xl); text-decoration: none; color: var(--fg);
+  background: radial-gradient(120% 120% at 100% 0, var(--pc), transparent 70%), #110B09; transition: transform .25s var(--ease-out); }
+.proj:active { transform: scale(.985); }
+.proj.crm { grid-row: span 2; --pc: rgba(40, 92, 190, .62); --pa: #B9D4FF; }
+.proj.rel { --pc: rgba(120, 70, 200, .55); --pa: #E2D3FF; }
+.proj.rdo { --pc: rgba(78, 107, 60, .8); --pa: #E9C46A; }
+.proj .key { font: 700 clamp(40px, 4.4vw, 60px)/1 var(--display); letter-spacing: -0.03em; color: var(--pa); margin-bottom: 28px; }
+.proj.crm .key { font-size: clamp(110px, 19vw, 260px); line-height: .84; letter-spacing: -0.04em; }
+.proj h3 { font-size: 24px; margin-top: auto; }
+.proj.crm h3 { font-size: clamp(26px, 3vw, 36px); }
+.proj p { margin-top: 8px; max-width: 46ch; color: #D9CCC3; }
+.proj .kind { margin-top: 14px; font-size: 14px; color: var(--pa); }
 
 /* Compétences */
-.skills { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
-.list { display: grid; gap: 14px; margin-top: 12px; }
-.item { display: flex; gap: 12px; align-items: flex-start; }
-.item .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(226,120,63,0.14); color: var(--teal); flex: none; }
-.item strong { display: block; font-family: var(--display); }
-.item span { font-size: 14px; color: var(--muted); }
-.sub { font: 600 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
-.sub:first-of-type { margin-top: 4px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips span { padding: 6px 13px; border-radius: 999px; font-size: 14px; background: var(--glass-strong); border: 1px solid var(--glass-border); }
-.chips span.hot { border-color: var(--teal); color: var(--teal); font-weight: 600; }
-.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 8px; }
-.bar i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--teal); transform-origin: left; }
+.skills { display: grid; gap: 56px clamp(40px, 7vw, 104px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.sub { font: 600 20px/1.3 var(--display); color: var(--fg); margin: 40px 0 14px; }
+.sub:first-child { margin-top: 0; }
+.list { display: grid; gap: 18px; }
+.item strong { display: block; font-weight: 500; font-size: 17px; }
+.item span { font-size: 15px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); font-size: 17px; }
+.chips .hot { color: var(--teal); font-weight: 700; }
+.langs { display: flex; flex-wrap: wrap; gap: 12px 48px; }
+.langs b { font: 700 36px/1 var(--display); letter-spacing: -0.02em; margin-right: 10px; }
+.langs span { color: var(--muted); }
 
 /* Contact */
-.contact { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
-.cbox { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.cbox .val { font: 600 18px var(--display); overflow-wrap: anywhere; }
-.cbox .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
-.cbox .btn { min-height: 40px; font-size: 14px; }
-.foot-note { margin-top: 28px; font-size: 13.5px; color: var(--muted); }
+.cbox { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
+.cbox .val { font: 600 clamp(22px, 3.6vw, 44px)/1.1 var(--display); letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.cbox .row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.foot-note { margin-top: 48px; font-size: 14px; color: var(--muted); }
 
 /* Fenêtre de contact : centrée, le site passe derrière en flou ; un clic sur le flou la ferme */
 #contact-modal { position: fixed; inset: 0; margin: auto; height: fit-content; z-index: 100; border: 0; padding: 0; background: transparent; color: var(--fg); width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: visible; }
 #contact-modal::backdrop { background: rgba(7, 4, 3, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-#contact-modal[open] .sheet { animation: pop .35s cubic-bezier(.2,.8,.2,1); }
+#contact-modal[open] .sheet { animation: pop .28s var(--ease-out); }
 @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
 #contact-modal .sheet { border-radius: 28px; padding: 26px; display: grid; gap: 12px; background: rgba(22, 12, 8, 0.72); }
 #contact-modal h2 { font-size: 28px; padding-right: 40px; }
 #contact-modal .close { padding: 0; position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border);
   background: var(--glass-strong); color: var(--muted); cursor: pointer; display: grid; place-items: center; }
-.mrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 14px; border-radius: 18px; background: var(--glass-strong); border: 1px solid var(--glass-border); }
+.mrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 16px 0 4px; border-top: 1px solid var(--line); }
 .mrow .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(226,120,63,0.14); color: var(--teal); flex: none; }
 .mrow .txt { flex: 1; min-width: 150px; }
 .mrow .txt span { display: block; font-size: 13px; color: var(--muted); }
@@ -259,50 +255,68 @@ section + section { margin-top: 56px; }
 .dock .plus { min-width: 48px; background: var(--cta); color: var(--cta-ink); margin-left: 4px; }
 .dock .plus span { display: none; }
 
-/* Apparition au défilement */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+/* Apparition : courte, et seulement pour les grands blocs */
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); transition-delay: var(--d, 0s); }
 .reveal.in { opacity: 1; transform: none; }
 
+/* Survol : seulement avec une vraie souris */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: rgba(60, 40, 30, .8); }
+  .btn.dark:hover { background: #fff; }
+  .wp:hover i { transform: scale(1.25); }
+  .wp:hover span { color: var(--fg); }
+  .row > summary:hover { background: rgba(255, 255, 255, .05); }
+  .proj:hover { transform: translateY(-4px); }
+}
+
 @media (min-width: 720px) {
-  .top-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .chart-card { grid-column: 1 / -1; }
+  .profile-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: end; }
   .dock a { flex-direction: row; gap: 8px; font-size: 14px; padding: 0 16px; }
   .dock a .i { display: none; }
   .dock .plus .i { display: block; }
   .dock .plus { padding: 0; }
 }
 @media (min-width: 1100px) {
-  .top-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr); }
-  .chart-card { grid-column: auto; }
   .rail { display: flex; }
   .dock { display: none; }
-  .panel { margin-bottom: 40px; width: min(1240px, calc(100% - 140px)); margin-left: max(96px, calc((100% - 1240px) / 2)); }
+  main { width: min(1200px, calc(100% - 200px)); margin-bottom: 56px; }
 }
 @media (max-width: 860px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+  .stat:first-child { grid-column: 1 / -1; margin-bottom: 36px; }
   .thead { display: none; }
-  .row > summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "job st" "place place" "yr type"; gap: 4px 10px; }
+  .row > summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "job st" "place type" "yr chev"; gap: 4px 12px; padding: 18px 0; }
   .row .job { grid-area: job; } .row .place { grid-area: place; } .row .yr { grid-area: yr; }
-  .row .st { grid-area: st; justify-self: end; } .row .type { grid-area: type; justify-self: end; } .row .chev { display: none; }
-  .row ul { padding: 4px 14px 4px 32px; }
+  .row .st { grid-area: st; justify-self: end; } .row .type { grid-area: type; justify-self: end; } .row .chev { grid-area: chev; justify-self: end; }
+  .row ul { padding: 4px 0 22px 20px; }
+  .projects, .skills { grid-template-columns: minmax(0, 1fr); }
+  .cbox { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
+  main { width: calc(100% - 40px); }
   .status { display: none; }
   .topbar .who { margin-right: auto; }
-  .panel { padding: 20px 16px; border-radius: 26px; width: calc(100% - 16px); }
-  section + section { margin-top: 44px; }
-  .stat { min-height: 132px; padding: 14px; }
-  .btns { grid-template-columns: 1fr; }
-  .profile { height: 170px; }
+  .hero { padding-top: calc(108px + env(safe-area-inset-top)); }
+  /* Image descendue : le texte est plus haut que large, le soleil doit rester en dessous */
+  .mars { top: 14svh; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+  .hero { min-height: 112svh; }
+  .stats { gap: 0 14px; }
+  .stat b { font-size: 30px; }
+  .stat p { font-size: 14px; }
+  .proj { padding: 22px; min-height: 230px; }
+  .wp span { font-size: 12.5px; }
 }
+@media (max-width: 360px) { .topbar { padding-left: 12px; gap: 8px; } .btn { padding: 0 14px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .blob.b1, .blob.b2, .blob.b3, .orb, #stars { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .card, .btn, .lift { transition: none; }
-  .lift:hover { transform: none; }
+  .blob.b1, .blob.b2, .blob.b3, #stars { animation: none; }
+  .reveal, .js .chart-card .profile svg, .js .chart-card .wp, .btn, .proj, .row .chev { transition: none; }
+  .btn:active, .proj:hover, .proj:active { transform: none; }
 }
 </style>
 <noscript><style>.reveal { opacity: 1; transform: none; } .cbox a[data-contact], [data-copy] { display: none; }</style></noscript>
+<link rel="preload" as="image" href="mars-horizon.jpg">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -342,77 +356,74 @@ section + section { margin-top: 56px; }
   <a href="#contact"><svg class="i"><use href="#i-mail"/></svg><span>Contact</span></a>
 </nav>
 
-<main class="panel glass">
+<main>
 
-  <section id="accueil" class="hello">
-    <h1 class="reveal">Bonjour, je suis Nils</h1>
-    <p class="reveal" id="accroche" style="--d:.08s">Je cherche une alternance de 12 à 24 mois à Caen comme Business Developer SaaS BtoB. J'ai fait de la vente terrain, de l'emailing et des salons. Et je code mes propres outils avec Claude.</p>
-
-    <div class="top-grid">
-      <div class="card profile-card reveal" style="--d:.12s">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-          <span class="label">Poste visé</span><span class="chip">Disponible</span>
-        </div>
-        <div class="big">Business Developer SaaS BtoB</div>
-        <p class="label" id="resume-poste">Prospecter, faire des démos et suivre les opportunités jusqu'au closing. Rythme : 3 semaines en entreprise, 1 semaine à l'EM Normandie.</p>
-        <div class="btns">
+  <section id="accueil">
+    <div class="hero">
+      <div class="mars" aria-hidden="true"></div>
+      <h1 class="reveal">Bonjour, je suis Nils</h1>
+      <p class="reveal" id="accroche" style="--d:.06s">Je cherche une alternance de 12 à 24 mois à Caen comme Business Developer SaaS BtoB. J'ai fait de la vente terrain, de l'emailing et des salons. Et je code mes propres outils avec Claude.</p>
+      <div class="btns reveal" style="--d:.12s">
           <a class="btn dark" href="#contact" data-track="contact_cta" data-where="profil"><svg class="i"><use href="#i-mail"/></svg>Me contacter</a>
           <a class="btn" href="https://www.linkedin.com/in/nils-louvel" target="_blank" rel="noopener" data-track="linkedin_opened" data-where="profil"><svg class="i"><use href="#i-in"/></svg>LinkedIn</a>
         </div>
+    </div>
+
+    <div class="profile-card reveal">
+      <div><span class="label">Poste visé</span><div class="big">Business Developer SaaS BtoB</div></div>
+      <div>
+        <p id="resume-poste">Prospecter, faire des démos et suivre les opportunités jusqu'au closing. Rythme&nbsp;: 3 semaines en entreprise, 1 semaine à l'EM Normandie.</p>
         <div class="minis">
           <div><b>C2</b><span>Anglais</span></div>
           <div><b>B1</b><span>Allemand</span></div>
           <div><b>2 ans</b><span>en Autriche</span></div>
         </div>
       </div>
+    </div>
 
-      <div class="stats" id="chiffres">
-        <div class="card stat teal lift reveal" style="--d:.16s"><span class="chip">Larcher Services</span><b data-count="13000" data-space>13 000</b><p>clients touchés par 5 campagnes d'emailing</p></div>
-        <div class="card stat lift reveal" style="--d:.2s"><span class="chip">Foire de Caen</span><b data-count="12">12</b><p>rendez-vous clients pris en une semaine</p></div>
-        <div class="card stat lift reveal" style="--d:.24s"><span class="chip">Carrefour</span><b data-count="22" data-prefix="+" data-suffix=" %">+22 %</b><p>de ventes sur l'opération de Noël</p></div>
-        <div class="card stat lift reveal" style="--d:.28s"><span class="chip">Carrefour</span><b data-count="200" data-suffix="+">200+</b><p>références pilotées en rayon</p></div>
+    <div class="chart-card">
+      <h2>Mon parcours en dénivelé</h2>
+      <span class="label">Chaque poste m'a fait monter d'un cran. Touchez un point.</span>
+      <div class="profile" id="profile">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="massGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2783F" stop-opacity=".5"/><stop offset="1" stop-color="#E2783F" stop-opacity="0"/></linearGradient></defs>
+          <path class="mass" id="mass"/><path class="ridge" id="ridge"/>
+        </svg>
       </div>
+      <div class="caption" aria-live="polite"><b id="cap-title"></b><span id="cap-where"></span></div>
+    </div>
 
-      <div class="card chart-card reveal" style="--d:.2s">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-          <strong style="font-family:var(--display)">Mon parcours en dénivelé</strong><span class="chip orange">Prochaine étape</span>
-        </div>
-        <span class="label">Chaque poste m'a fait monter d'un cran. Touchez un point.</span>
-        <div class="profile" id="profile">
-          <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="massGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2783F" stop-opacity=".35"/><stop offset="1" stop-color="#E2783F" stop-opacity="0"/></linearGradient></defs>
-            <g class="grid"><line x1="0" y1="75" x2="1000" y2="75"/><line x1="0" y1="150" x2="1000" y2="150"/><line x1="0" y1="225" x2="1000" y2="225"/></g>
-            <path class="mass" id="mass"/><path class="ridge" id="ridge"/>
-          </svg>
-        </div>
-        <div class="caption" aria-live="polite"><b id="cap-title"></b><span id="cap-where"></span></div>
-      </div>
+    <div class="stats reveal" id="chiffres">
+      <div class="stat"><b data-count="13000" data-space>13 000</b><p>clients touchés par 5 campagnes d'emailing</p><span>Larcher Services</span></div>
+      <div class="stat"><b data-count="12">12</b><p>rendez-vous clients pris en une semaine</p><span>Foire de Caen</span></div>
+      <div class="stat"><b data-count="22" data-prefix="+" data-suffix=" %">+22 %</b><p>de ventes sur l'opération de Noël</p><span>Carrefour</span></div>
+      <div class="stat"><b data-count="200" data-suffix="+">200+</b><p>références pilotées en rayon</p><span>Carrefour</span></div>
     </div>
   </section>
 
   <section id="parcours">
     <div class="sec-head reveal"><h2>Expériences</h2><p>Cliquez sur une ligne pour voir ce que j'ai fait.</p></div>
-    <div class="card table reveal" id="xp">
+    <div class="reveal" id="xp">
       <div class="thead" aria-hidden="true"><span>Période</span><span>Poste</span><span>Lieu</span><span>Type</span><span>Statut</span><span></span></div>
 
       <details class="row next" data-x="94" data-y="14" data-yr="Prochaine étape">
-        <summary><span class="yr">Dès maintenant</span><span class="job">Business Developer SaaS BtoB</span><span class="place">Caen, en parallèle de l'EM Normandie</span><span class="type chip grey">Alternance</span><span class="st chip orange">Recherché</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
+        <summary><span class="yr">Dès maintenant</span><span class="job">Business Developer SaaS BtoB</span><span class="place">Caen, en parallèle de l'EM Normandie</span><span class="type">Alternance</span><span class="st">Recherché</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
         <ul><li>Prospecter de nouveaux clients BtoB sur LinkedIn, par emailing et au téléphone</li><li>Qualifier les besoins et organiser des démonstrations</li><li>Suivre les opportunités et participer au closing</li></ul>
       </details>
       <details class="row" data-x="72" data-y="34" data-yr="2025-26">
-        <summary><span class="yr">2025-2026</span><span class="job">Responsable de rayon · Carrefour</span><span class="place">Cormelles-le-Royal</span><span class="type chip grey">Alternance</span><span class="st chip">Terminé</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
+        <summary><span class="yr">2025-2026</span><span class="job">Responsable de rayon · Carrefour</span><span class="place">Cormelles-le-Royal</span><span class="type">Alternance</span><span class="st">Terminé</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
         <ul><li>Un rayon de plus de 200 références et 3 k€ de chiffre d'affaires par semaine</li><li>Chaque semaine, analyse des ventes, de la marge et de la démarque</li><li>Implantations saisonnières, dont +22 % de ventes sur l'opération de Noël</li><li>4 renforts saisonniers encadrés</li></ul>
       </details>
       <details class="row" data-x="50" data-y="52" data-yr="2025">
-        <summary><span class="yr">Janv. 2025</span><span class="job">Vendeur conseil · Carrefour</span><span class="place">Soliers</span><span class="type chip grey">Stage</span><span class="st chip">Terminé</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
+        <summary><span class="yr">Janv. 2025</span><span class="job">Vendeur conseil · Carrefour</span><span class="place">Soliers</span><span class="type">Stage</span><span class="st">Terminé</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
         <ul><li>Conseil client, mise en rayon et mise en place des offres promotionnelles</li></ul>
       </details>
       <details class="row" data-x="28" data-y="62" data-yr="2024">
-        <summary><span class="yr">Avr. et sept. 2024</span><span class="job">Commercial · Larcher Services</span><span class="place">Soliers</span><span class="type chip grey">Stage</span><span class="st chip">Terminé</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
+        <summary><span class="yr">Avr. et sept. 2024</span><span class="job">Commercial · Larcher Services</span><span class="place">Soliers</span><span class="type">Stage</span><span class="st">Terminé</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
         <ul><li>5 campagnes d'emailing envoyées à un fichier de 13 000 clients</li><li>Stand de la Foire de Caen préparé et animé : 12 rendez-vous pris en une semaine</li><li>Devis et études de faisabilité sur le terrain avec les commerciaux</li><li>Suivi des clients jusqu'au contrôle des travaux terminés</li></ul>
       </details>
       <details class="row" data-x="6" data-y="80" data-yr="2022-23">
-        <summary><span class="yr">2022-2023</span><span class="job">Saisons en camping</span><span class="place">Bernières, Courseulles, Dornbirn (Autriche)</span><span class="type chip grey">Saisonnier</span><span class="st chip">Terminé</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
+        <summary><span class="yr">2022-2023</span><span class="job">Saisons en camping</span><span class="place">Bernières, Courseulles, Dornbirn (Autriche)</span><span class="type">Saisonnier</span><span class="st">Terminé</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
         <ul><li>Surveillant de baignade, et responsable d'une équipe propreté de 8 personnes</li><li>En Autriche : accueil d'une clientèle internationale au bar, au restaurant et en caisse</li></ul>
       </details>
     </div>
@@ -421,40 +432,37 @@ section + section { margin-top: 56px; }
   <section id="projets">
     <div class="sec-head reveal"><h2>Construit avec Claude</h2><p>J'utilise l'IA tous les jours pour automatiser ce qui peut l'être. Voici trois outils que j'ai faits moi-même.</p><a class="btn" href="projets/">Voir les projets en détail<svg class="i"><use href="#i-arrow"/></svg></a></div>
     <div class="projects">
-      <a class="card proj dark lift reveal" href="projets/#crm"><span class="chip" style="align-self:flex-start">Mini-CRM</span><h3>Suivi de candidatures</h3><p>Un site avec un pipeline, une base de 58 entreprises caennaises et une veille quotidienne des offres.</p><div class="foot"><span>58 ENTREPRISES</span><span class="dots"><i></i><i></i></span></div></a>
-      <a class="card proj teal lift reveal" style="--d:.08s" href="projets/#relances"><span class="chip" style="align-self:flex-start">Automatisation</span><h3>Relances à J+10</h3><p>Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.</p><div class="foot"><span>J+10</span><span class="dots"><i></i><i></i></span></div></a>
-      <a class="card proj lift reveal" style="--d:.16s" href="projets/#rando"><span class="chip" style="align-self:flex-start">Vibe coding</span><h3>Appli de randonnée</h3><p>Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.</p><div class="foot"><span>SAC &amp; DÉNIVELÉ</span><span class="dots"><i></i><i></i></span></div></a>
+      <a class="proj crm reveal" href="projets/#crm"><span class="key">58</span><h3>Suivi de candidatures</h3><p>Un site avec un pipeline, une base de 58 entreprises caennaises et une veille quotidienne des offres.</p><span class="kind">Mini-CRM</span></a>
+      <a class="proj rel reveal" style="--d:.05s" href="projets/#relances"><span class="key">J+10</span><h3>Relances à J+10</h3><p>Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.</p><span class="kind">Automatisation</span></a>
+      <a class="proj rdo reveal" style="--d:.1s" href="projets/#rando"><span class="key">km + D+/100</span><h3>Appli de randonnée</h3><p>Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.</p><span class="kind">Vibe coding</span></a>
     </div>
   </section>
 
   <section id="competences">
     <div class="sec-head reveal"><h2>Compétences et formation</h2></div>
     <div class="skills">
-      <div class="card reveal">
-        <strong style="font-family:var(--display)">Certifications IA</strong>
+      <div class="reveal">
+        <h3 class="sub">Certifications IA</h3>
         <div class="list">
-          <div class="item"><span class="ico"><svg class="i"><use href="#i-check"/></svg></span><div><strong>AI Fluency: Framework &amp; Foundations</strong><span>Anthropic Academy, 2026</span></div></div>
-          <div class="item"><span class="ico"><svg class="i"><use href="#i-check"/></svg></span><div><strong>Claude 101</strong><span>Anthropic Academy, 2026</span></div></div>
-          <div class="item"><span class="ico"><svg class="i"><use href="#i-check"/></svg></span><div><strong>AI Essentials</strong><span>Google</span></div></div>
+          <div class="item"><div><strong>AI Fluency: Framework &amp; Foundations</strong><span>Anthropic Academy, 2026</span></div></div>
+          <div class="item"><div><strong>Claude 101</strong><span>Anthropic Academy, 2026</span></div></div>
+          <div class="item"><div><strong>AI Essentials</strong><span>Google</span></div></div>
         </div>
-        <strong style="font-family:var(--display);display:block;margin-top:24px">Formation</strong>
+        <h3 class="sub">Formation</h3>
         <div class="list">
-          <div class="item"><span class="ico"><svg class="i"><use href="#i-cap"/></svg></span><div><strong>Bachelor Management International (Bac+3)</strong><span>EM Normandie, Caen, 2026-2027, en alternance</span></div></div>
-          <div class="item"><span class="ico"><svg class="i"><use href="#i-cap"/></svg></span><div><strong>BTS Management Commercial Opérationnel</strong><span>2023-2026, au CNED depuis l'Autriche puis à l'Ecofac Caen</span></div></div>
-          <div class="item"><span class="ico"><svg class="i"><use href="#i-cap"/></svg></span><div><strong>Mémoire en cours</strong><span>Usages numériques et souveraineté de l'information en entreprise</span></div></div>
+          <div class="item"><div><strong>Bachelor Management International (Bac+3)</strong><span>EM Normandie, Caen, 2026-2027, en alternance</span></div></div>
+          <div class="item"><div><strong>BTS Management Commercial Opérationnel</strong><span>2023-2026, au CNED depuis l'Autriche puis à l'Ecofac Caen</span></div></div>
+          <div class="item"><div><strong>Mémoire en cours</strong><span>Usages numériques et souveraineté de l'information en entreprise</span></div></div>
         </div>
       </div>
-      <div class="card reveal" style="--d:.08s">
-        <p class="sub">Hard skills</p>
+      <div class="reveal" style="--d:.05s">
+        <h3 class="sub">Hard skills</h3>
         <div class="chips"><span>Gestion de rayon</span><span>Merchandising</span><span>Stocks et commandes</span><span>Analyse des ventes</span><span>Devis</span><span>Emailing</span><span>Excel avancé</span><span>Microsoft 365</span><span>Canva</span><span class="hot">Claude</span></div>
-        <p class="sub">Soft skills</p>
+        <h3 class="sub">Soft skills</h3>
         <div class="chips"><span>Relation client</span><span>Négociation</span><span>Encadrement d'équipe</span><span>Adaptabilité en environnement international</span><span>Autonomie</span></div>
-        <p class="sub">Langues</p>
-        <div class="list" style="margin-top:4px">
-          <div><div style="display:flex;justify-content:space-between"><span>Anglais</span><span class="label">C2</span></div><div class="bar"><i style="--w:100%"></i></div></div>
-          <div><div style="display:flex;justify-content:space-between"><span>Allemand</span><span class="label">B1</span></div><div class="bar"><i style="--w:50%"></i></div></div>
-        </div>
-        <p class="sub">En dehors du travail</p>
+        <h3 class="sub">Langues</h3>
+        <div class="langs"><div><b>C2</b><span>Anglais</span></div><div><b>B1</b><span>Allemand</span></div></div>
+        <h3 class="sub">En dehors du travail</h3>
         <div class="chips"><span>Raid en montagne</span><span>Impression 3D</span><span>IA et nouvelles technos</span></div>
       </div>
     </div>
@@ -462,12 +470,12 @@ section + section { margin-top: 56px; }
 
   <section id="contact">
     <div class="sec-head reveal"><h2>On en parle ?</h2><p>Je suis disponible dès maintenant. Le plus rapide, c'est le téléphone ou un message LinkedIn.</p></div>
-    <div class="contact">
-      <div class="card cbox lift reveal"><span class="label">E-mail</span><span class="val" id="mail" data-contact="mail-txt"></span>
+    <div>
+      <div class="cbox reveal"><span class="label">E-mail</span><span class="val" id="mail" data-contact="mail-txt"></span>
         <div class="row-btns"><a class="btn dark" href="#contact" data-contact="mail-href" data-track="contact_clicked" data-where="email"><svg class="i"><use href="#i-mail"/></svg>Écrire</a><button class="btn" type="button" data-copy="mail">Copier</button></div></div>
-      <div class="card cbox lift reveal" style="--d:.06s"><span class="label">Téléphone</span><span class="val" id="tel" data-contact="tel-txt"></span>
+      <div class="cbox reveal"><span class="label">Téléphone</span><span class="val" id="tel" data-contact="tel-txt"></span>
         <div class="row-btns"><a class="btn dark" href="#contact" data-contact="tel-href" data-track="contact_clicked" data-where="telephone"><svg class="i"><use href="#i-phone"/></svg>Appeler</a><button class="btn" type="button" data-copy="tel">Copier</button></div></div>
-      <div class="card cbox lift reveal" style="--d:.12s"><span class="label">LinkedIn</span><span class="val">nils-louvel</span>
+      <div class="cbox reveal"><span class="label">LinkedIn</span><span class="val">nils-louvel</span>
         <div class="row-btns"><a class="btn dark" href="https://www.linkedin.com/in/nils-louvel" target="_blank" rel="noopener" data-track="linkedin_opened" data-where="contact"><svg class="i"><use href="#i-in"/></svg>Voir le profil<svg class="i"><use href="#i-arrow"/></svg></a></div></div>
     </div>
     <noscript><p class="foot-note">Activez JavaScript pour afficher mon e-mail et mon téléphone, ou écrivez-moi sur LinkedIn.</p></noscript>
@@ -663,31 +671,18 @@ document.addEventListener('click', function (e) {
     sc.width = W * dpr; sc.height = H * dpr; sg.setTransform(dpr, 0, 0, dpr, 0, 0);
     for (var i = 0, n = Math.round(W * H / 2400); i < n; i++) {
       var r = Math.random();
-      sg.fillStyle = 'rgba(255,244,232,' + (0.2 + r * 0.8) + ')';
+      sg.fillStyle = 'rgba(255,244,232,' + (0.12 + r * 0.43) + ')';
       sg.beginPath(); sg.arc(Math.random() * W, Math.random() * H, r < 0.94 ? r * 0.8 + 0.2 : 1.5, 0, 6.283); sg.fill();
     }
   }
   drawStars();
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawStars, 200); });
 
-  /* Reflet du verre qui suit le pointeur */
-  document.addEventListener('pointermove', function (e) {
-    var el = e.target.closest && e.target.closest('.card, .glass');
-    if (!el) return;
-    var r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  });
-
-  /* Apparition au défilement + compteurs */
+  /* Apparition au défilement */
   function fmt(el, n) {
     var s = String(Math.round(n));
     if ('space' in el.dataset) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, LANG === 'en' ? ',' : ' ');
     return (el.dataset.prefix || '') + s + (el.dataset.suffix || '');
-  }
-  function count(el) {
-    var end = +el.dataset.count, t0 = performance.now();
-    (function step(now) { var p = Math.min(1, (now - t0) / 1200); el.textContent = fmt(el, end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
   }
   // Lancé à la fermeture de l'intro, pour que les animations se jouent devant le visiteur
   var revealed = false;
@@ -698,11 +693,10 @@ document.addEventListener('click', function (e) {
       es.forEach(function (en) {
         if (!en.isIntersecting) return;
         io.unobserve(en.target); en.target.classList.add('in');
-        en.target.querySelectorAll('[data-count]').forEach(count);
       });
     }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-  } else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    document.querySelectorAll('.reveal, .chart-card').forEach(function (el) { io.observe(el); });
+  } else document.querySelectorAll('.reveal, .chart-card').forEach(function (el) { el.classList.add('in'); });
   }
 
   /* Traduction anglaise : chaque texte français de la page est remplacé par sa version anglaise.
@@ -762,14 +756,13 @@ document.addEventListener('click', function (e) {
     'Automatisation': 'Automation', 'Voir les projets en détail': 'See the projects in detail',
     'Suivi de candidatures': 'Job application tracker',
     'Un site avec un pipeline, une base de 58 entreprises caennaises et une veille quotidienne des offres.': 'A site with a pipeline, a database of 58 companies in Caen and a daily scan of job offers.',
-    '58 ENTREPRISES': '58 COMPANIES',
+    'km + D+/100': 'km + gain/100',
     'Relances à J+10': 'Follow-ups at D+10', 'J+10': 'D+10',
     'Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.':
       'An Excel tracker with color-coded statuses and a follow-up date that calculates itself, like a sales cadence.',
     'Appli de randonnée': 'Hiking app',
     "Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.":
       'For planning a hike: packing checklist, GPX route import, elevation profile and food planning.',
-    'SAC & DÉNIVELÉ': 'PACK & ELEVATION',
     'Compétences et formation': 'Skills and education',
     'Certifications IA': 'AI certifications', 'Formation': 'Education',
     'Bachelor Management International (Bac+3)': 'Bachelor in International Management (3-year degree)',
@@ -848,7 +841,8 @@ document.addEventListener('click', function (e) {
     b.type = 'button'; b.className = 'wp' + (r.classList.contains('next') ? ' summit' : '');
     b.style.left = r.dataset.x + '%'; b.style.top = r.dataset.y + '%';
     b.setAttribute('aria-label', r.dataset.yr + ' : ' + r.querySelector('.job').textContent);
-    b.innerHTML = '<i></i>';
+    b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = r.dataset.yr;
+    b.style.setProperty('--n', i);
     b.addEventListener('click', function () { pick(i, true); });
     prof.appendChild(b);
     return b;

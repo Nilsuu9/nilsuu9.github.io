@@ -33,7 +33,8 @@
   --cta: #FFF3E6; --cta-ink: #1A0C06;
   --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-  --r-lg: 20px; --r-md: 14px;
+  --r-md: 14px;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
   color-scheme: dark;
 }
 /* Palettes : intro = Mars (comme l'accueil) ; Rando = forêt et soleil de l'appli Sac & Dénivelé */
@@ -69,33 +70,25 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 .glass { position: relative; background: var(--glass); border: 1px solid var(--glass-border);
   -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
   box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 -1px 0 rgba(255,255,255,0.08), var(--shadow); }
-.card { position: relative; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: var(--r-lg);
-  box-shadow: inset 0 1px 0 var(--glass-shine); padding: 22px; }
-.glass::before, .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -30%), rgba(255,255,255,0.07), transparent 65%);
-  opacity: 0; transition: opacity .3s; }
-.glass:hover::before, .card:hover::before { opacity: 1; }
 
 /* Barre du haut avec la flèche retour à gauche */
 .topbar { position: fixed; z-index: 20; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
   width: min(1240px, calc(100% - 24px)); border-radius: 999px; padding: 8px 8px 8px 8px;
   display: flex; align-items: center; gap: 12px; }
 .back { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none; text-decoration: none;
-  background: var(--glass-strong); border: 1px solid var(--glass-border); transition: transform .2s, background .2s; }
-.back:hover { transform: translateX(-3px); background: rgba(255,255,255,.12); }
+  background: var(--glass-strong); border: 1px solid var(--glass-border); transition: transform .16s var(--ease-out), background .2s ease; }
+.back:active { transform: scale(.95); }
 .back svg.i { width: 20px; height: 20px; }
 .who { font: 600 15px var(--display); white-space: nowrap; }
 .who small { display: block; font: 400 12px var(--body); color: var(--muted); }
 .now { margin-left: auto; display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 999px;
   background: var(--glass-strong); border: 1px solid var(--glass-border); font-size: 14px; color: var(--muted); }
-.now .orb { width: 22px; height: 22px; border-radius: 50%; flex: none; background: conic-gradient(var(--accent), var(--accent-2), var(--accent));
-  animation: spin 6s linear infinite; box-shadow: 0 0 12px var(--accent); }
-@keyframes spin { to { transform: rotate(360deg); } }
+.now .orb { width: 10px; height: 10px; margin-left: 6px; border-radius: 50%; flex: none; background: var(--accent); }
 
 /* Rail : comme l'accueil, avec 5 points entre chaque projet qui s'allument au fil du défilement */
 .rail { position: fixed; z-index: 15; left: max(18px, env(safe-area-inset-left)); top: 50%; transform: translateY(-50%);
   width: 60px; overflow: hidden; border-radius: 30px; padding: 8px; display: none; flex-direction: column; gap: 6px;
-  transition: width .35s cubic-bezier(.2,.8,.2,1); }
+  transition: width .28s var(--ease-out); }
 .rail:hover, .rail:focus-within { width: 220px; }
 .rail a { display: flex; align-items: center; gap: 14px; height: 42px; padding-left: 12px; border-radius: 21px; color: var(--muted); text-decoration: none; transition: background .25s, color .25s; }
 .rail a:hover, .rail a.on { color: var(--fg); }
@@ -109,37 +102,36 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
   transition: opacity .3s, transform .3s, background .3s, box-shadow .3s; }
 .steps i.lit { opacity: 1; background: var(--accent); transform: scale(1.5); box-shadow: 0 0 6px var(--accent); }
 
-/* Sections : une par projet, chacune prend au moins la hauteur de l'écran */
-main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
-.proj { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(96px + env(safe-area-inset-top)) 0 40px; }
-.panel { width: 100%; border-radius: 34px; padding: 34px; }
-.panel h1 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.02; }
-.panel h2 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.05; }
-.lead { color: var(--muted); max-width: 64ch; margin-top: 14px; font-size: 17px; }
-.grid { display: grid; gap: 20px 28px; margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
-/* Colonnes posées directement sur le panneau (pas de boîte dans la boîte), séparées par un filet en haut */
-.col { padding-top: 18px; border-top: 1px solid var(--line); }
-.col h3 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.col h3 .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--accent) 16%, transparent); }
-.col p, .col li { color: var(--muted); font-size: 15px; }
+/* Sections : une par projet, au moins la hauteur de l'écran. Le contenu est posé sur le fond, dont la couleur change. */
+main { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+.proj { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(112px + env(safe-area-inset-top)) 0 56px; }
+.proj > div { width: 100%; }
+h1 { font-size: clamp(40px, 7vw, 92px); line-height: 1; letter-spacing: -0.035em; max-width: 12ch; }
+h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03em; }
+.lead { color: var(--fg); max-width: 56ch; margin-top: 18px; font-size: clamp(17px, 1.4vw, 19px); }
+/* Le chiffre du projet : le grand repère visuel de chaque section */
+.key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: clamp(28px, 4vw, 48px); }
+.key b { font: 700 clamp(72px, 15vw, 208px)/.86 var(--display); letter-spacing: -0.04em; color: var(--accent-2); }
+.key.long b { font-size: clamp(46px, 9.4vw, 132px); line-height: .95; }
+.key span { color: var(--muted); }
+.grid { display: grid; gap: 28px clamp(28px, 4vw, 56px); margin-top: clamp(32px, 4vw, 52px); grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.col h3 { font-size: 19px; color: var(--accent); margin-bottom: 8px; }
+.col p, .col li { color: #D0C2B7; }
 .col ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .col li::marker { color: var(--accent); }
-.foot { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 22px;
-  padding: 16px 18px; border-radius: var(--r-md); background: var(--line); }
-.foot b { font: 700 clamp(26px, 3vw, 34px)/1 var(--display); color: var(--accent-2); }
-.foot span { color: var(--muted); font-size: 14px; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tags .cat { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: transparent; color: var(--accent); }
-.tags span { padding: 6px 13px; border-radius: 999px; font-size: 13.5px; background: var(--glass-strong); border: 1px solid var(--glass-border); }
-.intro-list { display: grid; margin-top: 32px; border-top: 1px solid var(--line); }
-.intro-list a { display: flex; align-items: center; gap: 14px; padding: 18px 12px; min-height: 56px; border-bottom: 1px solid var(--line); text-decoration: none;
-  transition: background .25s, padding .35s cubic-bezier(.2,.8,.2,1); }
-.intro-list a:hover { padding-left: 18px; background: rgba(255,255,255,.04); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 32px; font-size: 15px; color: var(--muted); }
+.tags .cat { color: var(--accent); font-weight: 500; }
+.intro-list { display: grid; margin-top: clamp(40px, 6vw, 72px); }
+.intro-list a { display: flex; align-items: center; gap: 18px; padding: 20px 4px; min-height: 56px; border-top: 1px solid var(--line); text-decoration: none; }
 .intro-list a::after { content: ""; width: 8px; height: 8px; flex: none; border: solid var(--muted); border-width: 1.8px 1.8px 0 0; transform: rotate(45deg); margin: 0 6px 0 4px; }
-.intro-list .sw { width: 14px; height: 14px; border-radius: 50%; flex: none; }
-.intro-list b { font-family: var(--display); }
-.intro-list span { color: var(--muted); font-size: 14px; margin-left: auto; text-align: right; }
+.intro-list .sw { width: 14px; height: 14px; border-radius: 50%; flex: none; transition: transform .2s var(--ease-out); }
+.intro-list b { margin-right: auto; font: 600 clamp(20px, 2.4vw, 30px)/1.2 var(--display); letter-spacing: -0.02em; }
+.intro-list span { color: var(--muted); font-size: 15px; margin-left: auto; text-align: right; }
+@media (hover: hover) and (pointer: fine) {
+  .back:hover { background: rgba(255, 255, 255, .12); }
+  .intro-list a:hover .sw { transform: scale(1.5); }
+  .intro-list a:hover::after { border-color: var(--fg); }
+}
 
 /* Dock du bas sur téléphone */
 .dock { position: fixed; z-index: 20; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -150,28 +142,27 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
 .dock a.on svg { color: var(--accent); }
 
 .copy { text-align: center; font-size: 13.5px; color: var(--muted); padding: 8px 0 96px; }  /* 96 px : place pour le dock du bas */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); transition-delay: var(--d, 0s); }
 .reveal.in { opacity: 1; transform: none; }
 
 @media (min-width: 1100px) {
   .rail { display: flex; }
   .dock { display: none; }
   .copy { padding-bottom: 32px; }
-  main { width: min(1240px, calc(100% - 140px)); margin-left: max(96px, calc((100% - 1240px) / 2)); }
+  main { width: min(1200px, calc(100% - 200px)); }
 }
 @media (max-width: 640px) {
   .now { display: none; }
-  .panel { padding: 22px 16px; border-radius: 26px; }
-  main { width: calc(100% - 16px); }
+  main { width: calc(100% - 40px); }
   /* Sur téléphone, les projets sont plus hauts que l'écran : pas de hauteur minimum, sinon de grands vides entre eux */
-  .proj { min-height: 0; padding: 20px 0; }
-  .proj:first-child { padding-top: calc(84px + env(safe-area-inset-top)); }
+  .proj { min-height: 0; padding: 56px 0; }
+  .proj:first-child { padding-top: calc(116px + env(safe-area-inset-top)); }
   .intro-list span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   body { transition: none; }
-  .blob.b1, .blob.b2, .blob.b3, .now .orb, #stars { animation: none; }
+  .blob.b1, .blob.b2, .blob.b3, #stars { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 </style>
@@ -207,7 +198,7 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
 
 <main>
   <section class="proj" id="intro" data-p="intro" data-name="Construit avec Claude" data-short="Intro" data-icon="i-spark">
-    <div class="panel glass">
+    <div>
       <h1 class="reveal" style="--d:.06s">Des outils nés d'un vrai besoin</h1>
       <p class="lead reveal" style="--d:.12s">Je ne code pas pour coder. Chaque projet est parti d'un problème que j'avais moi-même, et je l'ai construit avec Claude pour le régler. Pour chacun : le besoin de départ, à qui il sert, et ce qu'il fait.</p>
       <div class="intro-list">
@@ -219,50 +210,53 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
   </section>
 
   <section class="proj" id="crm" data-p="crm" data-name="Suivi de candidatures" data-short="CRM" data-icon="i-pipe">
-    <div class="panel glass">
+    <div>
+      <div class="key reveal"><b>58</b><span>entreprises suivies</span></div>
       <h2 class="reveal" style="--d:.06s">Suivi de candidatures</h2>
       <p class="lead reveal" style="--d:.12s">Un site avec un pipeline, une base de 58 entreprises caennaises et une veille quotidienne des offres.</p>
-      <div class="grid">
-        <div class="col reveal" style="--d:.16s"><h3><span class="ico"><svg class="i"><use href="#i-target"/></svg></span>Le besoin</h3>
+      <div class="grid reveal" style="--d:.1s">
+        <div class="col"><h3>Le besoin</h3>
           <p>En cherchant une alternance, j'avais des dizaines d'entreprises à contacter. Je perdais le fil : qui j'avais appelé, qui avait répondu, quelles offres venaient de sortir.</p></div>
-        <div class="col reveal" style="--d:.2s"><h3><span class="ico"><svg class="i"><use href="#i-users"/></svg></span>Pour qui</h3>
+        <div class="col"><h3>Pour qui</h3>
           <p>Pour moi d'abord, puis pour tout étudiant qui cherche une alternance. C'est la même logique qu'un CRM commercial : des prospects, des étapes, des suivis.</p></div>
-        <div class="col reveal" style="--d:.24s"><h3><span class="ico"><svg class="i"><use href="#i-tool"/></svg></span>Ce qu'il fait</h3>
+        <div class="col"><h3>Ce qu'il fait</h3>
           <ul><li>Un pipeline par étape, du premier contact à l'entretien</li><li>Une base de 58 entreprises de Caen</li><li>Une veille quotidienne des nouvelles offres</li></ul></div>
       </div>
-      <div class="foot reveal" style="--d:.28s"><div><b>58</b> <span>entreprises suivies</span></div><div class="tags"><span class="cat">Mini-CRM</span><span>Site web</span><span>Pipeline</span><span>Veille</span><span>Claude</span></div></div>
+      <div class="tags reveal" style="--d:.12s"><span class="cat">Mini-CRM</span><span>Site web</span><span>Pipeline</span><span>Veille</span><span>Claude</span></div>
     </div>
   </section>
 
   <section class="proj" id="relances" data-p="relances" data-name="Relances à J+10" data-short="Relances" data-icon="i-clock">
-    <div class="panel glass">
+    <div>
+      <div class="key reveal"><b>J+10</b><span>relance automatique</span></div>
       <h2 class="reveal" style="--d:.06s">Relances à J+10</h2>
       <p class="lead reveal" style="--d:.12s">Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.</p>
-      <div class="grid">
-        <div class="col reveal" style="--d:.16s"><h3><span class="ico"><svg class="i"><use href="#i-target"/></svg></span>Le besoin</h3>
+      <div class="grid reveal" style="--d:.1s">
+        <div class="col"><h3>Le besoin</h3>
           <p>Une candidature sans relance, c'est souvent une candidature perdue. Je voulais savoir chaque matin qui relancer, sans tout recompter à la main.</p></div>
-        <div class="col reveal" style="--d:.2s"><h3><span class="ico"><svg class="i"><use href="#i-users"/></svg></span>Pour qui</h3>
+        <div class="col"><h3>Pour qui</h3>
           <p>Pour les candidats, et pour un commercial ou une petite équipe qui n'a pas encore de CRM mais doit tenir une cadence de relance.</p></div>
-        <div class="col reveal" style="--d:.24s"><h3><span class="ico"><svg class="i"><use href="#i-tool"/></svg></span>Ce qu'il fait</h3>
+        <div class="col"><h3>Ce qu'il fait</h3>
           <ul><li>Un statut en couleur pour chaque contact</li><li>La date de relance calculée toute seule, 10 jours après l'envoi</li><li>Les relances du jour visibles d'un coup d'œil</li></ul></div>
       </div>
-      <div class="foot reveal" style="--d:.28s"><div><b>J+10</b> <span>relance automatique</span></div><div class="tags"><span class="cat">Automatisation</span><span>Excel</span><span>Formules</span><span>Claude</span></div></div>
+      <div class="tags reveal" style="--d:.12s"><span class="cat">Automatisation</span><span>Excel</span><span>Formules</span><span>Claude</span></div>
     </div>
   </section>
 
   <section class="proj" id="rando" data-p="rando" data-name="Sac &amp; Dénivelé" data-short="Rando" data-icon="i-route">
-    <div class="panel glass">
+    <div>
+      <div class="key long reveal"><b>km + D+/100</b><span>le calcul du km-effort</span></div>
       <h2 class="reveal" style="--d:.06s">Sac &amp; Dénivelé</h2>
       <p class="lead reveal" style="--d:.12s">Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.</p>
-      <div class="grid">
-        <div class="col reveal" style="--d:.16s"><h3><span class="ico"><svg class="i"><use href="#i-target"/></svg></span>Le besoin</h3>
+      <div class="grid reveal" style="--d:.1s">
+        <div class="col"><h3>Le besoin</h3>
           <p>Avant un raid en montagne, je jonglais entre une liste papier, une appli de carte et des calculs de tête. Je voulais tout préparer au même endroit et savoir combien pèse mon sac.</p></div>
-        <div class="col reveal" style="--d:.2s"><h3><span class="ico"><svg class="i"><use href="#i-users"/></svg></span>Pour qui</h3>
+        <div class="col"><h3>Pour qui</h3>
           <p>Pour les randonneurs qui préparent une sortie de plusieurs jours, seuls ou en groupe, et qui veulent un sac ni trop lourd ni trop léger.</p></div>
-        <div class="col reveal" style="--d:.24s"><h3><span class="ico"><svg class="i"><use href="#i-tool"/></svg></span>Ce qu'il fait</h3>
+        <div class="col"><h3>Ce qu'il fait</h3>
           <ul><li>Une checklist du sac avec le poids total</li><li>L'import d'un fichier GPX, le tracé et le profil de dénivelé</li><li>L'effort en km-effort et la nourriture à emporter</li><li>Plusieurs sorties, avec un compte pour les retrouver</li></ul></div>
       </div>
-      <div class="foot reveal" style="--d:.28s"><div><b>km + D+/100</b> <span>le calcul du km-effort</span></div><div class="tags"><span class="cat">Vibe coding</span><span>Appli web</span><span>HTML</span><span>JavaScript</span><span>GPX</span><span>Supabase</span></div></div>
+      <div class="tags reveal" style="--d:.12s"><span class="cat">Vibe coding</span><span>Appli web</span><span>HTML</span><span>JavaScript</span><span>GPX</span><span>Supabase</span></div>
     </div>
   </section>
   <p class="copy">© 2026 Nils Louvel. Tous droits réservés.<br><a href="../mentions-legales/">Mentions légales et confidentialité</a></p>
@@ -401,21 +395,12 @@ main { width: min(1240px, calc(100% - 24px)); margin: 0 auto; }
     sc.width = W * dpr; sc.height = H * dpr; sg.setTransform(dpr, 0, 0, dpr, 0, 0);
     for (var i = 0, n = Math.round(W * H / 2400); i < n; i++) {
       var r = Math.random();
-      sg.fillStyle = 'rgba(255,244,232,' + (0.2 + r * 0.8) + ')';
+      sg.fillStyle = 'rgba(255,244,232,' + (0.12 + r * 0.43) + ')';
       sg.beginPath(); sg.arc(Math.random() * W, Math.random() * H, r < 0.94 ? r * 0.8 + 0.2 : 1.5, 0, 6.283); sg.fill();
     }
   }
   drawStars();
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawStars, 200); });
-
-  /* Reflet du verre qui suit le pointeur */
-  document.addEventListener('pointermove', function (e) {
-    var el = e.target.closest && e.target.closest('.card, .glass');
-    if (!el) return;
-    var r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  });
 
   /* Apparition au défilement */
   if (!reduce && 'IntersectionObserver' in window) {
