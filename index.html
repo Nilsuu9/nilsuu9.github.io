@@ -114,7 +114,9 @@ main { width: min(1200px, calc(100% - 48px)); margin: 0 auto 120px; }
 .mars { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: 100svh; transform: translateX(-50%); pointer-events: none;
   background: linear-gradient(transparent 68%, var(--bg) 96%), url(mars-horizon.jpg) 58% 50% / cover; }
 .hero h1 { font-size: clamp(44px, 7.4vw, 96px); line-height: .98; letter-spacing: -0.035em; }
-.hero #accroche { max-width: 44ch; margin-top: 22px; font-size: clamp(17px, 1.4vw, 19px); }
+.hero .cand { margin-top: 18px; max-width: 26ch; font: 600 clamp(21px, 2.5vw, 32px)/1.2 var(--display); letter-spacing: -0.02em; color: var(--orange); text-wrap: balance; }
+.hero #accroche, .hero #phrase-entreprise { max-width: 44ch; margin-top: 18px; font-size: clamp(17px, 1.4vw, 19px); }
+.hero #phrase-entreprise { margin-top: 10px; }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .btn { min-height: 46px; white-space: nowrap; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 20px;
   font: 600 14.5px var(--display); text-decoration: none; cursor: pointer; border: 1px solid var(--glass-border); background: rgba(24, 15, 11, .72);
@@ -130,17 +132,10 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 .sec-head p { color: var(--muted); max-width: 48ch; }
 .label { font-size: 14px; color: var(--muted); }
 
-/* Poste visé */
-.profile-card { display: grid; gap: 24px 64px; margin-top: clamp(40px, 6vw, 80px); }
-.profile-card .big { font: 700 clamp(30px, 3.8vw, 48px)/1.06 var(--display); letter-spacing: -0.025em; margin-top: 6px; text-wrap: balance; }
-.profile-card p { max-width: 58ch; }
-.minis { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 20px; }
-.minis b { font: 700 20px var(--display); margin-right: 8px; }
-.minis span { font-size: 14px; color: var(--muted); }
-
 /* Profil de dénivelé : la pièce centrale, en pleine largeur. La ligne se trace une fois, puis les points apparaissent. */
-.chart-card { margin-top: clamp(64px, 9vw, 112px); }
-.chart-card h2 { font-size: clamp(26px, 3vw, 36px); }
+.chart-card h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.03em; }
+#parcours .sec-head { margin-top: clamp(64px, 9vw, 112px); }
+#parcours .sec-head h2 { font-size: clamp(26px, 3vw, 36px); }
 .chart-card .label { display: block; margin-top: 6px; }
 .profile { position: relative; height: clamp(230px, 32vw, 400px); margin-top: 28px; }
 .profile svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -194,18 +189,36 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
   .row[open]::details-content { height: auto; opacity: 1; }
 }
 
-/* Projets : un grand, deux petits. Chacun a la couleur de sa page de détail. */
-.projects { display: grid; gap: 16px; grid-template-columns: 1.25fr 1fr; }
-.proj { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 270px; padding: 28px; border-radius: var(--r-xl); text-decoration: none; color: var(--fg);
+/* Projets principaux : image d'un côté, explication de l'autre, un sur deux inversé */
+.feat { --pa: var(--orange); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+.feat + .feat { margin-top: clamp(64px, 9vw, 120px); }
+.feat.cale { --pa: #FFA3C4; }
+.feat.rando { --pa: #E9C46A; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.feat.rando .shot { order: 1; }
+.shot { position: relative; margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.feat.rando .shot img:not(.phone) { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 0; }
+.shot.duo { padding: 0 9% 7% 0; }
+.shot .phone { position: absolute; right: 0; bottom: 26px; width: 25%; border-radius: 16px; box-shadow: 0 0 0 5px #17100D, 0 24px 50px rgba(0, 0, 0, .55); }
+.shot figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.shot.duo figcaption { max-width: 70%; }
+.feat h3 { font-size: clamp(38px, 5vw, 64px); line-height: 1; letter-spacing: -0.035em; color: var(--pa); }
+.feat h3 a { text-decoration: none; }
+.feat .tag { margin-top: 12px; font: 600 clamp(18px, 1.7vw, 21px)/1.3 var(--display); }
+.feat dl { margin: 24px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 20px; }
+.feat dt { color: var(--pa); font-weight: 500; font-size: 15px; line-height: 1.65; }
+.feat dd { margin: 0; color: #D9CCC3; text-wrap: pretty; }
+.others { margin: clamp(72px, 9vw, 120px) 0 18px; }
+
+/* Autres projets, en plus petit. Chacun a la couleur de sa page de détail. */
+.projects { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.proj { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 230px; padding: 26px; border-radius: var(--r-xl); text-decoration: none; color: var(--fg);
   background: radial-gradient(120% 120% at 100% 0, var(--pc), transparent 70%), #110B09; transition: transform .25s var(--ease-out); }
 .proj:active { transform: scale(.985); }
-.proj.crm { container-type: inline-size; grid-row: span 2; --pc: rgba(40, 92, 190, .62); --pa: #B9D4FF; }
+.proj.crm { --pc: rgba(40, 92, 190, .62); --pa: #B9D4FF; }
 .proj.rel { --pc: rgba(120, 70, 200, .55); --pa: #E2D3FF; }
-.proj.rdo { --pc: rgba(78, 107, 60, .8); --pa: #E9C46A; }
-.proj .key { font: 700 clamp(40px, 4.4vw, 60px)/1 var(--display); letter-spacing: -0.03em; color: var(--pa); margin-bottom: 28px; }
-.proj.crm .key { font-size: min(40cqw, 240px); line-height: .84; letter-spacing: -0.04em; }
-.proj h3 { font-size: 24px; margin-top: auto; }
-.proj.crm h3 { font-size: clamp(26px, 3vw, 36px); }
+.proj .key { font: 700 clamp(36px, 3.8vw, 50px)/1 var(--display); letter-spacing: -0.03em; color: var(--pa); margin-bottom: 24px; }
+.proj h3 { font-size: 22px; margin-top: auto; }
 .proj p { margin-top: 8px; max-width: 46ch; color: #D9CCC3; }
 .proj .kind { margin-top: 14px; font-size: 14px; color: var(--pa); }
 
@@ -214,6 +227,7 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 .sub { font: 600 20px/1.3 var(--display); color: var(--fg); margin: 40px 0 14px; }
 .sub:first-child { margin-top: 0; }
 .list { display: grid; gap: 18px; }
+.chips + .list { margin-top: 20px; }
 .item strong { display: block; font-weight: 500; font-size: 17px; }
 .item span { font-size: 15px; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); font-size: 17px; }
@@ -262,6 +276,7 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 /* Survol : seulement avec une vraie souris */
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { background: rgba(60, 40, 30, .8); }
+  .feat h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
   .btn.dark:hover { background: #fff; }
   .wp:hover i { transform: scale(1.25); }
   .wp:hover span { color: var(--fg); }
@@ -270,7 +285,6 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 }
 
 @media (min-width: 720px) {
-  .profile-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: end; }
   .dock a { flex-direction: row; gap: 8px; font-size: 14px; padding: 0 16px; }
   .dock a .i { display: none; }
   .dock .plus .i { display: block; }
@@ -289,7 +303,8 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
   .row .job { grid-area: job; } .row .place { grid-area: place; } .row .yr { grid-area: yr; }
   .row .st { grid-area: st; justify-self: end; } .row .type { grid-area: type; justify-self: end; } .row .chev { grid-area: chev; justify-self: end; }
   .row ul { padding: 4px 0 22px 20px; }
-  .projects, .skills { grid-template-columns: minmax(0, 1fr); }
+  .projects, .skills, .feat, .feat.rando { grid-template-columns: minmax(0, 1fr); }
+  .feat.rando .shot { order: 0; }
   .cbox { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
@@ -350,9 +365,9 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 
 <nav class="rail glass" aria-label="Sections">
   <a href="#accueil"><svg class="i"><use href="#i-home"/></svg><span>Accueil</span></a>
-  <a href="#parcours"><svg class="i"><use href="#i-route"/></svg><span>Parcours</span></a>
-  <a href="#projets"><svg class="i"><use href="#i-spark"/></svg><span>Projets IA</span></a>
+  <a href="#projets"><svg class="i"><use href="#i-spark"/></svg><span>Projets</span></a>
   <a href="#competences"><svg class="i"><use href="#i-award"/></svg><span>Compétences</span></a>
+  <a href="#parcours"><svg class="i"><use href="#i-route"/></svg><span>Parcours</span></a>
   <a href="#contact"><svg class="i"><use href="#i-mail"/></svg><span>Contact</span></a>
 </nav>
 
@@ -361,26 +376,115 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
   <section id="accueil">
     <div class="hero">
       <div class="mars" aria-hidden="true"></div>
-      <h1 class="reveal">Bonjour, je suis Nils</h1>
-      <p class="reveal" id="accroche" style="--d:.06s">Je cherche une alternance de 12 à 24 mois à Caen comme Business Developer SaaS BtoB. J'ai fait de la vente terrain, de l'emailing et des salons. Et je code mes propres outils avec Claude.</p>
+      <h1 class="reveal">Nils Louvel</h1>
+      <p class="reveal cand" id="candidature" style="--d:.03s">Projets web &amp; IA, avec un profil commerce</p>
+      <p class="reveal" id="accroche" style="--d:.06s">Je conçois des sites et des applis avec l'IA pour régler des problèmes de terrain.</p>
+      <p class="reveal" id="phrase-entreprise" style="--d:.09s" hidden></p>
       <div class="btns reveal" style="--d:.12s">
           <a class="btn dark" href="#contact" data-track="contact_cta" data-where="profil"><svg class="i"><use href="#i-mail"/></svg>Me contacter</a>
           <a class="btn" href="https://www.linkedin.com/in/nils-louvel" target="_blank" rel="noopener" data-track="linkedin_opened" data-where="profil"><svg class="i"><use href="#i-in"/></svg>LinkedIn</a>
         </div>
     </div>
 
-    <div class="profile-card reveal">
-      <div><span class="label">Poste visé</span><div class="big">Business Developer SaaS BtoB</div></div>
-      <div>
-        <p id="resume-poste">Prospecter, faire des démos et suivre les opportunités jusqu'au closing. Rythme&nbsp;: 3 semaines en entreprise, 1 semaine à l'EM Normandie.</p>
-        <div class="minis">
-          <div><b>C2</b><span>Anglais</span></div>
-          <div><b>B1</b><span>Allemand</span></div>
-          <div><b>2 ans</b><span>en Autriche</span></div>
+  </section>
+
+  <section id="projets">
+    <div class="sec-head reveal"><h2>Construit avec Claude</h2><p>Des outils nés du terrain, de mes randos et de mes candidatures.</p><a class="btn" href="projets/">Voir les projets en détail<svg class="i"><use href="#i-arrow"/></svg></a></div>
+
+    <article class="feat cale reveal">
+      <figure class="shot duo">
+        <img src="images/cale-planning.jpg" width="1600" height="1000" loading="lazy" alt="Calé sur ordinateur : les groupes placés sur les tables de l'étage, heure par heure">
+        <img class="phone" src="images/cale-mobile.jpg" width="560" height="1212" loading="lazy" alt="Calé sur téléphone : les prochaines tables à préparer">
+        <figcaption>Données fictives</figcaption>
+      </figure>
+      <div class="txt">
+        <h3><a href="projets/#cale">Calé</a></h3>
+        <p class="tag">L'appli qui place les groupes d'un parc de loisirs</p>
+        <dl>
+          <dt>Problème</dt><dd>Placer les anniversaires à la main sur 13 tables et 2 étages prenait beaucoup de temps.</dd>
+          <dt>Ma solution</dt><dd>Une web app avec placement automatique, vue par étage, notifications à l'équipe et accès par rôle.</dd>
+          <dt>Mon rôle</dt><dd>J'ai créé l'appli, je la gère et je la distribue.</dd>
+          <dt>Outils</dt><dd>Claude Code, Supabase, Netlify</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="feat rando reveal">
+      <figure class="shot duo">
+        <img src="images/hikeup-parcours.jpg" width="1600" height="1290" loading="lazy" alt="HikeUp : le Tour du Mont-Blanc en 10 jours sur la carte, avec la distance et le dénivelé">
+        <img class="phone" src="images/hikeup-sac.jpg" width="560" height="1212" loading="lazy" alt="HikeUp sur téléphone : la checklist du sac">
+        <figcaption>Tour du Mont-Blanc. Tracé © OpenStreetMap, carte © IGN</figcaption>
+      </figure>
+      <div class="txt">
+        <h3><a href="projets/#rando">HikeUp</a></h3>
+        <p class="tag">L'appli iPhone pour préparer une rando</p>
+        <dl>
+          <dt>Problème</dt><dd>Avant un raid, je jonglais entre une liste papier, une appli de carte et des calculs de tête.</dd>
+          <dt>Ma solution</dt><dd>Une appli qui réunit l'import GPX, le dénivelé et le poids du sac. En développement, prévue pour l'App Store.</dd>
+          <dt>Mon rôle</dt><dd>J'ai imaginé l'appli et je la construis avec l'IA.</dd>
+          <dt>Outils</dt><dd>Claude Code, Capacitor (iOS), JavaScript, Supabase</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="feat folio reveal">
+      <figure class="shot">
+        <img src="mars-horizon.jpg" width="1280" height="720" loading="lazy" alt="Lever de soleil sur l'horizon de Mars, tiré de l'intro du site">
+        <figcaption>Données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0</figcaption>
+      </figure>
+      <div class="txt">
+        <h3><a href="projets/#portfolio">Ce portfolio</a></h3>
+        <p class="tag">Un site qui s'adapte à chaque entreprise</p>
+        <dl>
+          <dt>Problème</dt><dd>La même page pour tout le monde ne parle vraiment à personne.</dd>
+          <dt>Ma solution</dt><dd>Un lien par entreprise change le poste et les textes. L'animation de Mars vient de Blender et de données de la NASA.</dd>
+          <dt>Mon rôle</dt><dd>J'ai choisi l'idée, le style et les textes. J'ai construit le site avec l'IA.</dd>
+          <dt>Outils</dt><dd>Claude Code, Blender, HTML/CSS/JS, GitHub</dd>
+        </dl>
+      </div>
+    </article>
+
+    <h3 class="sub others">Autres projets</h3>
+    <div class="projects">
+      <a class="proj crm reveal" href="projets/#crm"><span class="key">200+</span><h3>Suivi de candidatures</h3><p>Un site avec un pipeline, un suivi de plus de 200 entreprises et une veille quotidienne des offres.</p><span class="kind">Mini-CRM</span></a>
+      <a class="proj rel reveal" style="--d:.05s" href="projets/#relances"><span class="key">J+10</span><h3>Relances à J+10</h3><p>Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.</p><span class="kind">Automatisation</span></a>
+    </div>
+  </section>
+
+  <section id="competences">
+    <div class="sec-head reveal"><h2>Compétences et formation</h2><p>Je code avec l'IA. Je ne suis pas développeur confirmé.</p></div>
+    <div class="skills">
+      <div class="reveal">
+        <h3 class="sub">IA</h3>
+        <div class="chips"><span class="hot">Claude Code</span><span>Rédaction de prompts</span><span>Automatisation</span></div>
+        <div class="list">
+          <div class="item"><div><strong>AI Fluency: Framework &amp; Foundations</strong><span>Anthropic Academy, 2026</span></div></div>
+          <div class="item"><div><strong>Claude 101</strong><span>Anthropic Academy, 2026</span></div></div>
+          <div class="item"><div><strong>AI Essentials</strong><span>Google</span></div></div>
         </div>
+        <h3 class="sub">Web</h3>
+        <div class="chips"><span>HTML/CSS/JS</span><span>GitHub</span><span>Supabase</span><span>Netlify</span></div>
+        <h3 class="sub">Design</h3>
+        <div class="chips"><span>Figma</span><span>Canva</span><span>Maquettes</span><span>Adaptation mobile</span></div>
+      </div>
+      <div class="reveal" style="--d:.05s">
+        <h3 class="sub">Commerce</h3>
+        <div class="chips"><span>Relation client</span><span>Négociation</span><span>Emailing</span><span>Devis</span><span>Analyse des ventes</span><span>Encadrement d'équipe</span><span>Excel avancé</span></div>
+        <h3 class="sub">Formation</h3>
+        <div class="list">
+          <div class="item"><div><strong>Bachelor Management International (Bac+3)</strong><span>EM Normandie, Caen, reprise prévue en 2027-2028</span></div></div>
+          <div class="item"><div><strong>BTS Management Commercial Opérationnel</strong><span>2023-2026, au CNED depuis l'Autriche puis à l'Ecofac Caen</span></div></div>
+          <div class="item"><div><strong>Mémoire en cours</strong><span>Usages numériques et souveraineté de l'information en entreprise</span></div></div>
+        </div>
+        <h3 class="sub">Langues</h3>
+        <div class="langs"><div><b>C2</b><span>Anglais</span></div><div><b>B1</b><span>Allemand</span></div><div><b>2 ans</b><span>en Autriche</span></div></div>
+        <h3 class="sub">En dehors du travail</h3>
+        <div class="chips"><span>Raid en montagne</span><span>Impression 3D</span></div>
       </div>
     </div>
+  </section>
 
+  <section id="parcours">
     <div class="chart-card">
       <h2>Mon parcours en dénivelé</h2>
       <span class="label">Chaque poste m'a fait monter d'un cran. Touchez un point.</span>
@@ -399,16 +503,14 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
       <div class="stat"><b data-count="22" data-prefix="+" data-suffix=" %">+22 %</b><p>de ventes sur l'opération de Noël</p><span>Carrefour</span></div>
       <div class="stat"><b data-count="200" data-suffix="+">200+</b><p>références pilotées en rayon</p><span>Carrefour</span></div>
     </div>
-  </section>
 
-  <section id="parcours">
     <div class="sec-head reveal"><h2>Expériences</h2><p>Cliquez sur une ligne pour voir ce que j'ai fait.</p></div>
     <div class="reveal" id="xp">
       <div class="thead" aria-hidden="true"><span>Période</span><span>Poste</span><span>Lieu</span><span>Type</span><span>Statut</span><span></span></div>
 
       <details class="row next" data-x="94" data-y="14" data-yr="Prochaine étape">
-        <summary><span class="yr">Dès maintenant</span><span class="job">Business Developer SaaS BtoB</span><span class="place">Caen, en parallèle de l'EM Normandie</span><span class="type">Alternance</span><span class="st">Recherché</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
-        <ul><li>Prospecter de nouveaux clients BtoB sur LinkedIn, par emailing et au téléphone</li><li>Qualifier les besoins et organiser des démonstrations</li><li>Suivre les opportunités et participer au closing</li></ul>
+        <summary><span class="yr">Dès maintenant</span><span class="job">Web, IA ou commerce</span><span class="place">Caen</span><span class="type">Alternance</span><span class="st">Recherché</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
+        <ul><li>Créer des sites et des outils avec l'IA</li><li>Partir des besoins des clients et des équipes</li><li>Présenter, vendre et suivre les clients</li></ul>
       </details>
       <details class="row" data-x="72" data-y="34" data-yr="2025-26">
         <summary><span class="yr">2025-2026</span><span class="job">Responsable de rayon · Carrefour</span><span class="place">Cormelles-le-Royal</span><span class="type">Alternance</span><span class="st">Terminé</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
@@ -426,45 +528,6 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
         <summary><span class="yr">2022-2023</span><span class="job">Saisons en camping</span><span class="place">Bernières, Courseulles, Dornbirn (Autriche)</span><span class="type">Saisonnier</span><span class="st">Terminé</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
         <ul><li>Surveillant de baignade, et responsable d'une équipe propreté de 8 personnes</li><li>En Autriche : accueil d'une clientèle internationale au bar, au restaurant et en caisse</li></ul>
       </details>
-    </div>
-  </section>
-
-  <section id="projets">
-    <div class="sec-head reveal"><h2>Construit avec Claude</h2><p>J'utilise l'IA tous les jours pour automatiser ce qui peut l'être. Voici trois outils que j'ai faits moi-même.</p><a class="btn" href="projets/">Voir les projets en détail<svg class="i"><use href="#i-arrow"/></svg></a></div>
-    <div class="projects">
-      <a class="proj crm reveal" href="projets/#crm"><span class="key">200+</span><h3>Suivi de candidatures</h3><p>Un site avec un pipeline, un suivi de plus de 200 entreprises et une veille quotidienne des offres.</p><span class="kind">Mini-CRM</span></a>
-      <a class="proj rel reveal" style="--d:.05s" href="projets/#relances"><span class="key">J+10</span><h3>Relances à J+10</h3><p>Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.</p><span class="kind">Automatisation</span></a>
-      <a class="proj rdo reveal" style="--d:.1s" href="projets/#rando"><span class="key">HikeUp</span><h3>Appli de randonnée</h3><p>Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.</p><span class="kind">Vibe coding</span></a>
-    </div>
-  </section>
-
-  <section id="competences">
-    <div class="sec-head reveal"><h2>Compétences et formation</h2></div>
-    <div class="skills">
-      <div class="reveal">
-        <h3 class="sub">Certifications IA</h3>
-        <div class="list">
-          <div class="item"><div><strong>AI Fluency: Framework &amp; Foundations</strong><span>Anthropic Academy, 2026</span></div></div>
-          <div class="item"><div><strong>Claude 101</strong><span>Anthropic Academy, 2026</span></div></div>
-          <div class="item"><div><strong>AI Essentials</strong><span>Google</span></div></div>
-        </div>
-        <h3 class="sub">Formation</h3>
-        <div class="list">
-          <div class="item"><div><strong>Bachelor Management International (Bac+3)</strong><span>EM Normandie, Caen, 2026-2027, en alternance</span></div></div>
-          <div class="item"><div><strong>BTS Management Commercial Opérationnel</strong><span>2023-2026, au CNED depuis l'Autriche puis à l'Ecofac Caen</span></div></div>
-          <div class="item"><div><strong>Mémoire en cours</strong><span>Usages numériques et souveraineté de l'information en entreprise</span></div></div>
-        </div>
-      </div>
-      <div class="reveal" style="--d:.05s">
-        <h3 class="sub">Hard skills</h3>
-        <div class="chips"><span>Gestion de rayon</span><span>Merchandising</span><span>Stocks et commandes</span><span>Analyse des ventes</span><span>Devis</span><span>Emailing</span><span>Excel avancé</span><span>Microsoft 365</span><span>Canva</span><span class="hot">Claude</span></div>
-        <h3 class="sub">Soft skills</h3>
-        <div class="chips"><span>Relation client</span><span>Négociation</span><span>Encadrement d'équipe</span><span>Adaptabilité en environnement international</span><span>Autonomie</span></div>
-        <h3 class="sub">Langues</h3>
-        <div class="langs"><div><b>C2</b><span>Anglais</span></div><div><b>B1</b><span>Allemand</span></div></div>
-        <h3 class="sub">En dehors du travail</h3>
-        <div class="chips"><span>Raid en montagne</span><span>Impression 3D</span><span>IA et nouvelles technos</span></div>
-      </div>
     </div>
   </section>
 
@@ -486,9 +549,9 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 
 <nav class="dock glass" aria-label="Navigation rapide">
   <a href="#accueil"><svg class="i"><use href="#i-home"/></svg>Accueil</a>
-  <a href="#parcours"><svg class="i"><use href="#i-route"/></svg>Parcours</a>
   <a href="#projets"><svg class="i"><use href="#i-spark"/></svg>Projets</a>
   <a href="#competences"><svg class="i"><use href="#i-award"/></svg>Compétences</a>
+  <a href="#parcours"><svg class="i"><use href="#i-route"/></svg>Parcours</a>
   <a class="plus" href="#contact" aria-label="Contact" data-track="contact_cta" data-where="dock"><svg class="i"><use href="#i-plus"/></svg><span>Contact</span></a>
 </nav>
 
@@ -537,15 +600,18 @@ var REF = (function () {
 })();
 
 /* ===== Personnalisation par entreprise =====
-   Le lien nilsuu9.github.io/?ref=nom affiche le poste, l'accroche et les missions de cette entreprise.
+   Le lien nilsuu9.github.io/?ref=nom affiche « Candidature : poste », une phrase pour l'entreprise et ses missions.
+   Champs : poste, phrase (écrite pour l'entreprise), accroche (remplace la phrase fixe), missions. Ajouter _en pour l'anglais.
    Pour ajouter une entreprise : copier le bloc « demo », remplacer « demo » par le nom utilisé dans le lien
    (minuscules, tirets, sans accents), modifier les textes, puis republier le site.
    Attention : ce tableau est public, même après suppression (historique Git).
-   Un champ absent garde le texte par défaut du site. Sans accroche, le poste est inséré dans l'accroche par défaut. */
+   Un champ absent garde le texte par défaut du site ; sans phrase, la ligne reste cachée. */
 var OFFRES = {
   'demo': {
     poste: 'Chargé de développement commercial',
     poste_en: 'Business Development Associate',
+    phrase: 'Ici, une phrase écrite pour votre entreprise.',
+    phrase_en: 'Here, a sentence written for your company.',
     missions: [
       'Prospecter et qualifier de nouveaux comptes BtoB',
       "Préparer les rendez-vous et présenter l'offre aux clients",
@@ -562,16 +628,16 @@ var OFFRE = Object.prototype.hasOwnProperty.call(OFFRES, REF) ? OFFRES[REF] : nu
 (function appliquerOffre() {
   if (!OFFRE) return;
   try {
-    var DEFAUT = 'Business Developer SaaS BtoB';
     if (OFFRE.poste) {
-      document.querySelectorAll('.profile-card .big, #xp .row.next .job').forEach(function (el) { el.textContent = OFFRE.poste; });
+      document.getElementById('candidature').textContent = 'Candidature : ' + OFFRE.poste;
+      document.querySelector('#xp .row.next .job').textContent = OFFRE.poste;
       document.title = 'Nils Louvel · ' + OFFRE.poste + ' en alternance';
     }
-    var acc = document.getElementById('accroche');
-    if (acc && OFFRE.accroche) acc.textContent = OFFRE.accroche;
-    else if (acc && OFFRE.poste) acc.textContent = acc.textContent.replace(DEFAUT, OFFRE.poste);
-    var res = document.getElementById('resume-poste');
-    if (res && OFFRE.resume) res.textContent = OFFRE.resume;
+    if (OFFRE.accroche) document.getElementById('accroche').textContent = OFFRE.accroche;
+    if (OFFRE.phrase) {
+      var ph = document.getElementById('phrase-entreprise');
+      ph.textContent = OFFRE.phrase; ph.hidden = false;
+    }
     var ul = document.querySelector('#xp .row.next ul');
     if (ul && OFFRE.missions && OFFRE.missions.length) {
       ul.innerHTML = '';
@@ -705,15 +771,9 @@ document.addEventListener('click', function (e) {
   var EN = {
     'Disponible dès maintenant pour une alternance à Caen': 'Available now for a work-study contract in Caen, France',
     'Me contacter': 'Contact me',
-    'Accueil': 'Home', 'Parcours': 'Career', 'Projets IA': 'AI projects', 'Projets': 'Projects', 'Compétences': 'Skills',
+    'Accueil': 'Home', 'Parcours': 'Career', 'Projets': 'Projects', 'Compétences': 'Skills',
     'Sections': 'Sections', 'Navigation rapide': 'Quick navigation',
-    'Bonjour, je suis Nils': "Hi, I'm Nils",
-    "Je cherche une alternance de 12 à 24 mois à Caen comme Business Developer SaaS BtoB. J'ai fait de la vente terrain, de l'emailing et des salons. Et je code mes propres outils avec Claude.":
-      "I'm looking for a 12 to 24 month work-study position in Caen as a B2B SaaS Business Developer. I've done field sales, email campaigns and trade fairs. I also build my own tools with Claude.",
-    'Poste visé': 'Target role', 'Disponible': 'Available',
-    'Business Developer SaaS BtoB': 'B2B SaaS Business Developer',
-    "Prospecter, faire des démos et suivre les opportunités jusqu'au closing. Rythme : 3 semaines en entreprise, 1 semaine à l'EM Normandie.":
-      'Prospecting, running demos and following deals through to closing. Schedule: 3 weeks at the company, 1 week at EM Normandie business school.',
+    'Web, IA ou commerce': 'Web, AI or sales',
     'Anglais': 'English', 'Allemand': 'German', '2 ans': '2 years', 'en Autriche': 'in Austria',
     "clients touchés par 5 campagnes d'emailing": 'customers reached by 5 email campaigns',
     'Foire de Caen': 'Caen trade fair',
@@ -727,11 +787,10 @@ document.addEventListener('click', function (e) {
     "Cliquez sur une ligne pour voir ce que j'ai fait.": 'Click a row to see what I did.',
     'Période': 'Period', 'Poste': 'Role', 'Lieu': 'Location', 'Statut': 'Status',
     'Dès maintenant': 'Now',
-    "Caen, en parallèle de l'EM Normandie": 'Caen, alongside EM Normandie',
     'Alternance': 'Work-study', 'Recherché': 'Wanted', 'Terminé': 'Completed', 'Stage': 'Internship', 'Saisonnier': 'Seasonal',
-    'Prospecter de nouveaux clients BtoB sur LinkedIn, par emailing et au téléphone': 'Prospect new B2B clients on LinkedIn, by email and by phone',
-    'Qualifier les besoins et organiser des démonstrations': 'Qualify needs and set up product demos',
-    'Suivre les opportunités et participer au closing': 'Follow up on opportunities and take part in closing',
+    "Créer des sites et des outils avec l'IA": 'Build websites and tools with AI',
+    'Partir des besoins des clients et des équipes': 'Start from what clients and teams need',
+    'Présenter, vendre et suivre les clients': 'Present, sell and follow up with clients',
     'Responsable de rayon · Carrefour': 'Department manager · Carrefour',
     "Un rayon de plus de 200 références et 3 k€ de chiffre d'affaires par semaine": 'A department of 200+ products with €3k in weekly revenue',
     'Chaque semaine, analyse des ventes, de la marge et de la démarque': 'Weekly analysis of sales, margin and shrinkage',
@@ -751,21 +810,15 @@ document.addEventListener('click', function (e) {
     "Surveillant de baignade, et responsable d'une équipe propreté de 8 personnes": 'Lifeguard, and lead of an 8-person cleaning team',
     "En Autriche : accueil d'une clientèle internationale au bar, au restaurant et en caisse": 'In Austria: served international guests at the bar, the restaurant and the checkout',
     'Construit avec Claude': 'Built with Claude',
-    "J'utilise l'IA tous les jours pour automatiser ce qui peut l'être. Voici trois outils que j'ai faits moi-même.":
-      'I use AI every day to automate whatever can be automated. Here are three tools I built myself.',
     'Automatisation': 'Automation', 'Voir les projets en détail': 'See the projects in detail',
     'Suivi de candidatures': 'Job application tracker',
     'Un site avec un pipeline, un suivi de plus de 200 entreprises et une veille quotidienne des offres.': 'A site with a pipeline, tracking of more than 200 companies and a daily scan of job offers.',
     'Relances à J+10': 'Follow-ups at D+10', 'J+10': 'D+10',
     'Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.':
       'An Excel tracker with color-coded statuses and a follow-up date that calculates itself, like a sales cadence.',
-    'Appli de randonnée': 'Hiking app',
-    "Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.":
-      'For planning a hike: packing checklist, GPX route import, elevation profile and food planning.',
     'Compétences et formation': 'Skills and education',
-    'Certifications IA': 'AI certifications', 'Formation': 'Education',
+    'Formation': 'Education',
     'Bachelor Management International (Bac+3)': 'Bachelor in International Management (3-year degree)',
-    'EM Normandie, Caen, 2026-2027, en alternance': 'EM Normandie, Caen, 2026-2027, work-study',
     'BTS Management Commercial Opérationnel': 'BTS in Sales and Retail Management (2-year degree)',
     "2023-2026, au CNED depuis l'Autriche puis à l'Ecofac Caen": '2023-2026, by distance learning (CNED) from Austria, then at Ecofac Caen',
     'Mémoire en cours': 'Thesis in progress',
@@ -786,19 +839,38 @@ document.addEventListener('click', function (e) {
     "Nils Louvel, Caen. Construit avec l'aide de Claude Code.": 'Nils Louvel, Caen, France. Built with the help of Claude Code.',
     "Vidéo d'intro : données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0.": 'Intro video: Mars data from NASA (MOLA, Viking), Jaanga CC BY 4.0.',
     '© 2026 Nils Louvel. Tous droits réservés.': '© 2026 Nils Louvel. All rights reserved.',
-    'Mentions légales et confidentialité': 'Legal notice and privacy'
+    'Mentions légales et confidentialité': 'Legal notice and privacy',
+    'Projets web & IA, avec un profil commerce': 'Web & AI projects, with a sales background',
+    "Je conçois des sites et des applis avec l'IA pour régler des problèmes de terrain.": 'I design websites and apps with AI to solve real, on-the-ground problems.',
+    'Des outils nés du terrain, de mes randos et de mes candidatures.': 'Tools that came out of work in the field, my hikes and my job applications.',
+    'Problème': 'Problem', 'Ma solution': 'My solution', 'Mon rôle': 'My role', 'Autres projets': 'Other projects', 'Données fictives': 'Fictional data',
+    "L'appli qui place les groupes d'un parc de loisirs": 'The app that seats groups at a leisure park',
+    'Placer les anniversaires à la main sur 13 tables et 2 étages prenait beaucoup de temps.': 'Assigning birthday parties by hand to 13 tables on 2 floors took a lot of time.',
+    "Une web app avec placement automatique, vue par étage, notifications à l'équipe et accès par rôle.": 'A web app with automatic seating, a view per floor, team notifications and role-based access.',
+    "J'ai créé l'appli, je la gère et je la distribue.": 'I created the app, and I manage and distribute it.',
+    "Calé sur ordinateur : les groupes placés sur les tables de l'étage, heure par heure": 'Calé on a computer: groups assigned to the upstairs tables, hour by hour',
+    'Calé sur téléphone : les prochaines tables à préparer': 'Calé on a phone: the next tables to set up',
+    'Tour du Mont-Blanc. Tracé © OpenStreetMap, carte © IGN': 'Tour du Mont Blanc. Route © OpenStreetMap, map © IGN',
+    "L'appli iPhone pour préparer une rando": 'The iPhone app for planning a hike',
+    'Avant un raid, je jonglais entre une liste papier, une appli de carte et des calculs de tête.': 'Before a trek, I juggled a paper list, a map app and mental math.',
+    "Une appli qui réunit l'import GPX, le dénivelé et le poids du sac. En développement, prévue pour l'App Store.": 'An app that brings together GPX import, elevation and pack weight. In development, planned for the App Store.',
+    "J'ai imaginé l'appli et je la construis avec l'IA.": "I came up with the app and I'm building it with AI.",
+    'HikeUp : le Tour du Mont-Blanc en 10 jours sur la carte, avec la distance et le dénivelé': 'HikeUp: the Tour du Mont Blanc over 10 days on the map, with distance and elevation gain',
+    'HikeUp sur téléphone : la checklist du sac': 'HikeUp on a phone: the backpack checklist',
+    'Ce portfolio': 'This portfolio', "Un site qui s'adapte à chaque entreprise": 'A site that adapts to each company',
+    'La même page pour tout le monde ne parle vraiment à personne.': 'The same page for everyone speaks to no one.',
+    "Un lien par entreprise change le poste et les textes. L'animation de Mars vient de Blender et de données de la NASA.": 'One link per company changes the role and the texts. The Mars animation was made with Blender and NASA data.',
+    "J'ai choisi l'idée, le style et les textes. J'ai construit le site avec l'IA.": 'I chose the idea, the style and the words. I built the site with AI.',
+    'Données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0': 'Mars data from NASA (MOLA, Viking), Jaanga CC BY 4.0',
+    "Lever de soleil sur l'horizon de Mars, tiré de l'intro du site": 'Sunrise over the horizon of Mars, taken from the site intro',
+    "Je code avec l'IA. Je ne suis pas développeur confirmé.": 'I code with AI. I am not an experienced developer.',
+    'IA': 'AI', 'Rédaction de prompts': 'Prompt writing', 'Maquettes': 'Mockups', 'Adaptation mobile': 'Mobile layouts', 'Commerce': 'Sales',
+    'EM Normandie, Caen, reprise prévue en 2027-2028': 'EM Normandie, Caen, planning to resume in 2027-2028'
   };
   if (OFFRE) {
-    var accEl = document.getElementById('accroche');
-    if (OFFRE.poste && OFFRE.poste_en) EN[OFFRE.poste] = OFFRE.poste_en;
-    if (accEl) {
-      if (OFFRE.accroche && OFFRE.accroche_en) EN[OFFRE.accroche] = OFFRE.accroche_en;
-      else if (!OFFRE.accroche && OFFRE.poste && OFFRE.poste_en) {
-        var accFr = "Je cherche une alternance de 12 à 24 mois à Caen comme Business Developer SaaS BtoB. J'ai fait de la vente terrain, de l'emailing et des salons. Et je code mes propres outils avec Claude.";
-        EN[accFr.replace('Business Developer SaaS BtoB', OFFRE.poste)] = EN[accFr].replace('a B2B SaaS Business Developer', (/^[aeiou]/i.test(OFFRE.poste_en) ? 'an ' : 'a ') + OFFRE.poste_en);
-      }
-    }
-    if (OFFRE.resume && OFFRE.resume_en) EN[OFFRE.resume] = OFFRE.resume_en;
+    if (OFFRE.poste && OFFRE.poste_en) { EN[OFFRE.poste] = OFFRE.poste_en; EN['Candidature : ' + OFFRE.poste] = 'Application: ' + OFFRE.poste_en; }
+    if (OFFRE.accroche && OFFRE.accroche_en) EN[OFFRE.accroche] = OFFRE.accroche_en;
+    if (OFFRE.phrase && OFFRE.phrase_en) EN[OFFRE.phrase] = OFFRE.phrase_en;
     (OFFRE.missions || []).forEach(function (m, i) { if (OFFRE.missions_en && OFFRE.missions_en[i]) EN[m] = OFFRE.missions_en[i]; });
   }
   if (window.NL_TEL) EN[window.NL_TEL] = '+33 ' + window.NL_TEL.slice(1);
@@ -815,6 +887,7 @@ document.addEventListener('click', function (e) {
       var v = n.nodeValue, k = v.trim().replace(/\s+/g, ' ');
       if (EN[k]) n.nodeValue = v.match(/^\s*/)[0] + EN[k] + v.match(/\s*$/)[0];
     }
+    document.querySelectorAll('img[alt]').forEach(function (el) { if (EN[el.alt]) el.alt = EN[el.alt]; });
     document.querySelectorAll('[aria-label]').forEach(function (el) { var t = EN[el.getAttribute('aria-label')]; if (t) el.setAttribute('aria-label', t); });
     document.querySelectorAll('[data-count]').forEach(function (el) {
       if (el.dataset.suffix === ' %') el.dataset.suffix = '%';

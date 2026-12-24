@@ -40,6 +40,7 @@
 /* Palettes : intro = Mars (comme l'accueil) ; Rando = forêt et soleil de l'appli HikeUp */
 body { --c1: rgba(150, 62, 24, 0.42); --c2: rgba(95, 38, 14, 0.45); --accent: #E2783F; --accent-2: #F2C49B;
   transition: --c1 .9s ease, --c2 .9s ease, --accent .9s ease, --accent-2 .9s ease; }
+body[data-p="cale"] { --c1: rgba(170, 30, 90, 0.4); --c2: rgba(70, 60, 110, 0.5); --accent: #FF8FB8; --accent-2: #FFC2D8; }
 body[data-p="crm"] { --c1: rgba(40, 92, 190, 0.45); --c2: rgba(20, 45, 110, 0.5); --accent: #7AB0FF; --accent-2: #B9D4FF; }
 body[data-p="relances"] { --c1: rgba(120, 70, 200, 0.42); --c2: rgba(70, 35, 120, 0.5); --accent: #B794F6; --accent-2: #E2D3FF; }
 body[data-p="rando"] { --c1: rgba(78, 107, 60, 0.5); --c2: rgba(120, 100, 30, 0.38); --accent: #9DBB7E; --accent-2: #E9C46A; }
@@ -119,6 +120,13 @@ h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03
 .col p, .col li { color: #D0C2B7; }
 .col ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .col li::marker { color: var(--accent); }
+.shot { position: relative; margin: clamp(28px, 4vw, 48px) 0 0; max-width: 900px; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
+#rando .shot img:not(.phone) { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 0; }
+.shot.duo { padding: 0 9% 6% 0; }
+.shot .phone { position: absolute; right: 0; bottom: 26px; width: 24%; border-radius: 16px; box-shadow: 0 0 0 5px #17100D, 0 24px 50px rgba(0, 0, 0, .55); }
+.shot figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.shot.duo figcaption { max-width: 70%; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 32px; font-size: 15px; color: var(--muted); }
 .tags .cat { color: var(--accent); font-weight: 500; }
 .intro-list { display: grid; margin-top: clamp(40px, 6vw, 72px); }
@@ -156,6 +164,9 @@ h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03
   main { width: calc(100% - 40px); }
   /* Sur téléphone, les projets sont plus hauts que l'écran : pas de hauteur minimum, sinon de grands vides entre eux */
   .proj { min-height: 0; padding: 56px 0; }
+  /* Six entrées dans le dock : elles se partagent la largeur */
+  .dock { width: calc(100% - 20px); }
+  .dock a { flex: 1 1 0; min-width: 0; padding: 4px 0; }
   .proj:first-child { padding-top: calc(116px + env(safe-area-inset-top)); }
   .intro-list span { display: none; }
 }
@@ -200,12 +211,65 @@ h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03
   <section class="proj" id="intro" data-p="intro" data-name="Construit avec Claude" data-short="Intro" data-icon="i-spark">
     <div>
       <h1 class="reveal" style="--d:.06s">Des outils nés d'un vrai besoin</h1>
-      <p class="lead reveal" style="--d:.12s">Je ne code pas pour coder. Chaque projet est parti d'un problème que j'avais moi-même, et je l'ai construit avec Claude pour le régler. Pour chacun : le besoin de départ, à qui il sert, et ce qu'il fait.</p>
+      <p class="lead reveal" style="--d:.12s">Des outils nés du terrain, de mes randos et de mes candidatures. Je les ai tous construits avec Claude.</p>
       <div class="intro-list">
-        <a class="reveal" style="--d:.16s" href="#crm"><i class="sw" style="background:#7AB0FF"></i><b>Suivi de candidatures</b><span>Mini-CRM</span></a>
-        <a class="reveal" style="--d:.2s" href="#relances"><i class="sw" style="background:#B794F6"></i><b>Relances à J+10</b><span>Automatisation Excel</span></a>
-        <a class="reveal" style="--d:.24s" href="#rando"><i class="sw" style="background:#9DBB7E"></i><b>HikeUp</b><span>Appli web</span></a>
+        <a class="reveal" style="--d:.16s" href="#cale"><i class="sw" style="background:#FF8FB8"></i><b>Calé</b><span>Appli web</span></a>
+        <a class="reveal" style="--d:.18s" href="#rando"><i class="sw" style="background:#9DBB7E"></i><b>HikeUp</b><span>Appli iPhone</span></a>
+        <a class="reveal" style="--d:.20s" href="#portfolio"><i class="sw" style="background:#E2783F"></i><b>Ce portfolio</b><span>Site web</span></a>
+        <a class="reveal" style="--d:.22s" href="#crm"><i class="sw" style="background:#7AB0FF"></i><b>Suivi de candidatures</b><span>Mini-CRM</span></a>
+        <a class="reveal" style="--d:.24s" href="#relances"><i class="sw" style="background:#B794F6"></i><b>Relances à J+10</b><span>Automatisation Excel</span></a>
       </div>
+    </div>
+  </section>
+
+  <section class="proj" id="cale" data-p="cale" data-name="Calé" data-short="Calé" data-icon="i-users">
+    <div>
+      <div class="key reveal"><b>Calé</b></div>
+      <h2 class="reveal" style="--d:.06s">L'appli qui place les groupes d'un parc de loisirs</h2>
+      <figure class="shot duo reveal"><img src="../images/cale-planning.jpg" width="1600" height="1000" loading="lazy" alt="Calé sur ordinateur : les groupes placés sur les tables de l'étage, heure par heure"><img class="phone" src="../images/cale-mobile.jpg" width="560" height="1212" loading="lazy" alt="Calé sur téléphone : les prochaines tables à préparer"><figcaption>Données fictives</figcaption></figure>
+      <div class="grid reveal" style="--d:.1s">
+        <div class="col"><h3>Le besoin</h3>
+          <p>Placer les anniversaires à la main sur 13 tables et 2 étages prenait beaucoup de temps.</p></div>
+        <div class="col"><h3>Mon rôle</h3>
+          <p>J'ai créé l'appli, je la gère et je la distribue.</p></div>
+        <div class="col"><h3>Ce qu'il fait</h3>
+          <ul><li>Le placement automatique des groupes</li><li>Une vue par étage</li><li>Des notifications à l'équipe</li><li>Un accès par rôle</li></ul></div>
+      </div>
+      <div class="tags reveal" style="--d:.12s"><span class="cat">Appli web</span><span>Claude Code</span><span>Supabase</span><span>Netlify</span></div>
+    </div>
+  </section>
+
+  <section class="proj" id="rando" data-p="rando" data-name="HikeUp" data-short="HikeUp" data-icon="i-route">
+    <div>
+      <div class="key long reveal"><b>HikeUp</b></div>
+      <h2 class="reveal" style="--d:.06s">Appli iPhone de randonnée</h2>
+      <p class="lead reveal" style="--d:.12s">Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture. En développement, prévue pour l'App Store.</p>
+      <figure class="shot duo reveal"><img src="../images/hikeup-parcours.jpg" width="1600" height="1290" loading="lazy" alt="HikeUp : le Tour du Mont-Blanc en 10 jours sur la carte, avec la distance et le dénivelé"><img class="phone" src="../images/hikeup-sac.jpg" width="560" height="1212" loading="lazy" alt="HikeUp sur téléphone : la checklist du sac"><figcaption>Tour du Mont-Blanc. Tracé © OpenStreetMap, carte © IGN</figcaption></figure>
+      <div class="grid reveal" style="--d:.1s">
+        <div class="col"><h3>Le besoin</h3>
+          <p>Avant un raid en montagne, je jonglais entre une liste papier, une appli de carte et des calculs de tête. Je voulais tout préparer au même endroit et savoir combien pèse mon sac.</p></div>
+        <div class="col"><h3>Pour qui</h3>
+          <p>Pour les randonneurs qui préparent une sortie de plusieurs jours, seuls ou en groupe, et qui veulent un sac ni trop lourd ni trop léger.</p></div>
+        <div class="col"><h3>Ce qu'il fait</h3>
+          <ul><li>Une checklist du sac avec le poids total</li><li>L'import d'un fichier GPX, le tracé et le profil de dénivelé</li><li>L'effort en km-effort et la nourriture à emporter</li><li>Plusieurs sorties, avec un compte pour les retrouver</li></ul></div>
+      </div>
+      <div class="tags reveal" style="--d:.12s"><span class="cat">Appli iPhone</span><span>En développement</span><span>Claude Code</span><span>Capacitor</span><span>JavaScript</span><span>Supabase</span></div>
+    </div>
+  </section>
+  <section class="proj" id="portfolio" data-p="intro" data-name="Ce portfolio" data-short="Portfolio" data-icon="i-target">
+    <div>
+      <div class="key long reveal"><b>Portfolio</b></div>
+      <h2 class="reveal" style="--d:.06s">Un site qui s'adapte à chaque entreprise</h2>
+      <figure class="shot reveal"><img src="../mars-horizon.jpg" width="1280" height="720" loading="lazy" alt="Lever de soleil sur l'horizon de Mars, tiré de l'intro du site"><figcaption>Données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0</figcaption></figure>
+      <div class="grid reveal" style="--d:.1s">
+        <div class="col"><h3>Le besoin</h3>
+          <p>La même page pour tout le monde ne parle vraiment à personne.</p></div>
+        <div class="col"><h3>Mon rôle</h3>
+          <p>J'ai choisi l'idée, le style et les textes. J'ai construit le site avec l'IA.</p></div>
+        <div class="col"><h3>Ce qu'il fait</h3>
+          <ul><li>Un lien par entreprise change le poste et les textes</li><li>Une intro sur Mars, faite avec Blender et des données de la NASA</li><li>Une version française et une version anglaise</li></ul></div>
+      </div>
+      <div class="tags reveal" style="--d:.12s"><span class="cat">Site web</span><span>Claude Code</span><span>Blender</span><span>HTML/CSS/JS</span><span>GitHub</span></div>
     </div>
   </section>
 
@@ -243,22 +307,6 @@ h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03
     </div>
   </section>
 
-  <section class="proj" id="rando" data-p="rando" data-name="HikeUp" data-short="Rando" data-icon="i-route">
-    <div>
-      <div class="key long reveal"><b>HikeUp</b></div>
-      <h2 class="reveal" style="--d:.06s">Appli de randonnée</h2>
-      <p class="lead reveal" style="--d:.12s">Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.</p>
-      <div class="grid reveal" style="--d:.1s">
-        <div class="col"><h3>Le besoin</h3>
-          <p>Avant un raid en montagne, je jonglais entre une liste papier, une appli de carte et des calculs de tête. Je voulais tout préparer au même endroit et savoir combien pèse mon sac.</p></div>
-        <div class="col"><h3>Pour qui</h3>
-          <p>Pour les randonneurs qui préparent une sortie de plusieurs jours, seuls ou en groupe, et qui veulent un sac ni trop lourd ni trop léger.</p></div>
-        <div class="col"><h3>Ce qu'il fait</h3>
-          <ul><li>Une checklist du sac avec le poids total</li><li>L'import d'un fichier GPX, le tracé et le profil de dénivelé</li><li>L'effort en km-effort et la nourriture à emporter</li><li>Plusieurs sorties, avec un compte pour les retrouver</li></ul></div>
-      </div>
-      <div class="tags reveal" style="--d:.12s"><span class="cat">Vibe coding</span><span>Appli web</span><span>HTML</span><span>JavaScript</span><span>GPX</span><span>Supabase</span></div>
-    </div>
-  </section>
   <p class="copy">© 2026 Nils Louvel. Tous droits réservés.<br><a href="../mentions-legales/">Mentions légales et confidentialité</a></p>
 </main>
 
@@ -275,11 +323,29 @@ h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03
     'Projets': 'Projects', 'Retour au portfolio': 'Back to portfolio',
     'Construit avec Claude': 'Built with Claude',
     "Des outils nés d'un vrai besoin": 'Tools born from a real need',
-    "Je ne code pas pour coder. Chaque projet est parti d'un problème que j'avais moi-même, et je l'ai construit avec Claude pour le régler. Pour chacun : le besoin de départ, à qui il sert, et ce qu'il fait.":
-      "I don't code for the sake of it. Each project started from a problem I had myself, and I built it with Claude to solve it. For each one: the original need, who it's for, and what it does.",
-    'Suivi de candidatures': 'Job application tracker', 'Relances à J+10': 'Follow-ups at D+10', 'Appli de randonnée': 'Hiking app',
+    'Des outils nés du terrain, de mes randos et de mes candidatures. Je les ai tous construits avec Claude.':
+      'Tools that came out of work in the field, my hikes and my job applications. I built them all with Claude.',
+    "L'appli qui place les groupes d'un parc de loisirs": 'The app that seats groups at a leisure park',
+    'Placer les anniversaires à la main sur 13 tables et 2 étages prenait beaucoup de temps.': 'Assigning birthday parties by hand to 13 tables on 2 floors took a lot of time.',
+    'Mon rôle': 'My role', "J'ai créé l'appli, je la gère et je la distribue.": 'I created the app, and I manage and distribute it.',
+    'Le placement automatique des groupes': 'Automatic seating of groups', 'Une vue par étage': 'A view per floor',
+    "Des notifications à l'équipe": 'Team notifications', 'Un accès par rôle': 'Role-based access', 'Données fictives': 'Fictional data',
+    "Calé sur ordinateur : les groupes placés sur les tables de l'étage, heure par heure": 'Calé on a computer: groups assigned to the upstairs tables, hour by hour',
+    'Calé sur téléphone : les prochaines tables à préparer': 'Calé on a phone: the next tables to set up',
+    'Tour du Mont-Blanc. Tracé © OpenStreetMap, carte © IGN': 'Tour du Mont Blanc. Route © OpenStreetMap, map © IGN',
+    'HikeUp : le Tour du Mont-Blanc en 10 jours sur la carte, avec la distance et le dénivelé': 'HikeUp: the Tour du Mont Blanc over 10 days on the map, with distance and elevation gain',
+    'HikeUp sur téléphone : la checklist du sac': 'HikeUp on a phone: the backpack checklist',
+    'Ce portfolio': 'This portfolio', "Un site qui s'adapte à chaque entreprise": 'A site that adapts to each company',
+    'La même page pour tout le monde ne parle vraiment à personne.': 'The same page for everyone speaks to no one.',
+    "J'ai choisi l'idée, le style et les textes. J'ai construit le site avec l'IA.": 'I chose the idea, the style and the words. I built the site with AI.',
+    'Un lien par entreprise change le poste et les textes': 'One link per company changes the role and the texts',
+    'Une intro sur Mars, faite avec Blender et des données de la NASA': 'An intro on Mars, made with Blender and NASA data',
+    'Une version française et une version anglaise': 'A French version and an English version',
+    'Données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0': 'Mars data from NASA (MOLA, Viking), Jaanga CC BY 4.0',
+    "Lever de soleil sur l'horizon de Mars, tiré de l'intro du site": 'Sunrise over the horizon of Mars, taken from the site intro',
+    'Suivi de candidatures': 'Job application tracker', 'Relances à J+10': 'Follow-ups at D+10', 'Appli iPhone de randonnée': 'iPhone hiking app', 'Appli iPhone': 'iPhone app', 'En développement': 'In development',
     'Automatisation Excel': 'Excel automation', 'Appli web': 'Web app', 'Site web': 'Website', 'Automatisation': 'Automation',
-    'Intro': 'Intro', 'CRM': 'CRM', 'Relances': 'Follow-ups', 'Rando': 'Hiking',
+    'Intro': 'Intro', 'CRM': 'CRM', 'Relances': 'Follow-ups',
     'Le besoin': 'The need', 'Pour qui': "Who it's for", "Ce qu'il fait": 'What it does',
     'Un site avec un pipeline, un suivi de plus de 200 entreprises et une veille quotidienne des offres.':
       'A site with a pipeline, tracking of more than 200 companies and a daily scan of job offers.',
@@ -301,8 +367,8 @@ h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03
     "La date de relance calculée toute seule, 10 jours après l'envoi": 'The follow-up date calculated automatically, 10 days after sending',
     "Les relances du jour visibles d'un coup d'œil": "Today's follow-ups visible at a glance",
     'J+10': 'D+10', 'relance automatique': 'automatic follow-up', 'Formules': 'Formulas',
-    "Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.":
-      'For planning a hike: packing checklist, GPX route import, elevation profile and food planning.',
+    "Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture. En développement, prévue pour l'App Store.":
+      'For planning a hike: packing checklist, GPX route import, elevation profile and food planning. In development, planned for the App Store.',
     'Avant un raid en montagne, je jonglais entre une liste papier, une appli de carte et des calculs de tête. Je voulais tout préparer au même endroit et savoir combien pèse mon sac.':
       'Before a mountain trek, I juggled a paper list, a map app and mental math. I wanted to prepare everything in one place and know how much my pack weighs.',
     'Pour les randonneurs qui préparent une sortie de plusieurs jours, seuls ou en groupe, et qui veulent un sac ni trop lourd ni trop léger.':
@@ -323,6 +389,7 @@ h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03
       var v = n.nodeValue, k = v.trim().replace(/\s+/g, ' ');
       if (EN[k]) n.nodeValue = v.match(/^\s*/)[0] + EN[k] + v.match(/\s*$/)[0];
     }
+    document.querySelectorAll('img[alt]').forEach(function (el) { if (EN[el.alt]) el.alt = EN[el.alt]; });
     document.querySelectorAll('[aria-label]').forEach(function (el) { var t = EN[el.getAttribute('aria-label')]; if (t) el.setAttribute('aria-label', t); });
     secs.forEach(function (s) { s.dataset.name = EN[s.dataset.name] || s.dataset.name; s.dataset.short = EN[s.dataset.short] || s.dataset.short; });
   }
