@@ -39,7 +39,9 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overscroll-behavior-y: none; }
+body { overflow-x: clip; }
+html:has(dialog[open]) { overflow: hidden; }  /* fenêtre de contact ouverte : la page derrière ne bouge pas */
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
 p { margin: 0; text-wrap: pretty; }
@@ -58,6 +60,10 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 .blob.b3 { background: radial-gradient(circle, var(--blob-3), transparent 60%); top: 30%; left: 35%; width: 50vmax; height: 50vmax; animation: drift1 38s ease-in-out infinite alternate-reverse; }
 @keyframes drift1 { to { transform: translate(12vw, 10vh) scale(1.1); } }
 @keyframes drift2 { to { transform: translate(-14vw, -8vh) scale(1.15); } }
+#espace { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Étoiles fixes : seulement en secours, sans WebGL */
+.webgl #stars { display: none; }
+.webgl .blob { opacity: .4; }
 #stars { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); animation: float 60s ease-in-out infinite alternate; }
 @keyframes float { to { transform: translate(-30px, -24px); } }
 
@@ -109,10 +115,12 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 .rail:hover a span, .rail:focus-within a span { opacity: 1; }
 
 /* Ouverture : la dernière image de la vidéo d'intro reste en fond, le texte est posé dans le ciel */
-main { width: min(1200px, calc(100% - 48px)); margin: 0 auto 120px; }
+main { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
 .hero { position: relative; min-height: 100svh; padding: calc(clamp(120px, 19svh, 200px) + env(safe-area-inset-top)) 0 0; }
-.mars { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: 100svh; transform: translateX(-50%); pointer-events: none;
-  background: linear-gradient(transparent 68%, var(--bg) 96%), url(mars-horizon.jpg) 58% 50% / cover; }
+/* Image de Mars : dans le fond fixe, planetes.js la superpose à la planète 3D puis l'efface pendant le dézoom */
+.mars { position: absolute; top: 0; --l: max(100%, 177.78svh); left: calc((100% - var(--l)) * .58); width: var(--l); height: 100svh; transform-origin: 0 0; will-change: transform, opacity;
+  --bord: 0%; --haut: #000, #000 66%; background: url(mars-horizon.jpg) 58% 50% / cover;
+  mask: linear-gradient(var(--haut), transparent 97%), linear-gradient(90deg, transparent, #000 var(--bord), #000 calc(100% - var(--bord)), transparent); mask-composite: intersect; }
 .hero h1 { font-size: clamp(44px, 7.4vw, 96px); line-height: .98; letter-spacing: -0.035em; }
 .hero .cand { margin-top: 18px; max-width: 26ch; font: 600 clamp(21px, 2.5vw, 32px)/1.2 var(--display); letter-spacing: -0.02em; color: var(--orange); text-wrap: balance; }
 .hero #accroche, .hero #phrase-entreprise { max-width: 44ch; margin-top: 18px; font-size: clamp(17px, 1.4vw, 19px); }
@@ -125,8 +133,11 @@ main { width: min(1200px, calc(100% - 48px)); margin: 0 auto 120px; }
 .btn:active, #intro .lang button:active { transform: scale(.97); }
 
 /* Titres et textes communs */
-section { scroll-margin-top: 104px; }
-section + section { margin-top: clamp(88px, 12vw, 152px); }
+/* Une étape = un écran au moins. Plus haute que l'écran, elle défile normalement (voir etapes.js). */
+.etape { min-height: 100svh; }
+.etape:not(.hero) { display: flex; flex-direction: column; justify-content: center; padding: calc(100px + env(safe-area-inset-top, 0px)) 0 40px; }
+main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
+.btn, .proj { text-shadow: none; }
 .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 32px; }
 .sec-head h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.03em; }
 .sec-head p { color: var(--muted); max-width: 48ch; }
@@ -155,7 +166,7 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 .caption b { font: 700 20px var(--display); }
 .caption span { display: block; color: var(--muted); }
 .js .chart-card:not(.in) .profile svg { clip-path: inset(-20px 100% -20px -20px); }
-.js .chart-card .profile svg { clip-path: inset(-20px); transition: clip-path 1.6s var(--ease-in-out); }
+.js .chart-card .profile svg { clip-path: inset(-20px -90px -20px -20px); transition: clip-path 1.6s var(--ease-in-out); }
 .js .chart-card .wp { transition: opacity .35s var(--ease-out); transition-delay: calc(.25s + var(--n) * .24s); }
 .js .chart-card:not(.in) .wp { opacity: 0; }
 
@@ -191,7 +202,6 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 
 /* Projets principaux : image d'un côté, explication de l'autre, un sur deux inversé */
 .feat { --pa: var(--orange); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
-.feat + .feat { margin-top: clamp(64px, 9vw, 120px); }
 .feat.cale { --pa: #FFA3C4; }
 .feat.rando { --pa: #E9C46A; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 .feat.rando .shot { order: 1; }
@@ -208,7 +218,7 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 .feat dl { margin: 24px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 20px; }
 .feat dt { color: var(--pa); font-weight: 500; font-size: 15px; line-height: 1.65; }
 .feat dd { margin: 0; color: #D9CCC3; text-wrap: pretty; }
-.others { margin: clamp(72px, 9vw, 120px) 0 18px; }
+.others { margin: clamp(28px, 4svh, 44px) 0 14px; }
 
 /* Autres projets, en plus petit. Chacun a la couleur de sa page de détail. */
 .projects { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
@@ -293,8 +303,14 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 @media (min-width: 1100px) {
   .rail { display: flex; }
   .dock { display: none; }
-  main { width: min(1200px, calc(100% - 200px)); margin-bottom: 56px; }
+  main { width: min(1200px, calc(100% - 200px)); }
 }
+/* Écrans d'ordinateur : resserré pour que « Ce portfolio » et « Compétences » tiennent sur un écran */
+@media (min-width: 861px) {
+  .proj { min-height: 176px; padding: 20px 24px; } .proj .key { margin-bottom: 16px; }
+  .sub { margin: 26px 0 10px; } .list { gap: 12px; } .skills .sub:first-child { margin-top: 0; }
+}
+@media (max-width: 1099px) { .etape:not(.hero) { padding-bottom: 104px; } }
 @media (max-width: 860px) {
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
   .stat:first-child { grid-column: 1 / -1; margin-bottom: 36px; }
@@ -313,8 +329,7 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
   .topbar .who { margin-right: auto; }
   .hero { padding-top: calc(108px + env(safe-area-inset-top)); }
   /* Image descendue : le texte est plus haut que large, le soleil doit rester en dessous */
-  .mars { top: 14svh; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
-  .hero { min-height: 112svh; }
+  .mars { top: 14svh; --haut: transparent, #000 22%, #000 78%; }
   .stats { gap: 0 14px; }
   .stat b { font-size: 30px; }
   .stat p { font-size: 14px; }
@@ -329,7 +344,7 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
   .btn:active, .proj:hover, .proj:active { transform: none; }
 }
 </style>
-<noscript><style>.reveal { opacity: 1; transform: none; } .cbox a[data-contact], [data-copy] { display: none; }</style></noscript>
+<noscript><style>.bg { position: absolute; bottom: auto; height: 100svh; } .reveal { opacity: 1; transform: none; } .cbox a[data-contact], [data-copy] { display: none; }</style></noscript>
 <link rel="preload" as="image" href="mars-horizon.jpg">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -354,6 +369,8 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 <div class="bg" aria-hidden="true">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <canvas id="stars"></canvas>
+  <canvas id="espace"></canvas>
+  <div class="mars"></div>
 </div>
 
 <header class="topbar glass">
@@ -374,8 +391,7 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 <main>
 
   <section id="accueil">
-    <div class="hero">
-      <div class="mars" aria-hidden="true"></div>
+    <div class="hero etape">
       <h1 class="reveal">Nils Louvel</h1>
       <p class="reveal cand" id="candidature" style="--d:.03s">Projets web &amp; IA, avec un profil commerce</p>
       <p class="reveal" id="accroche" style="--d:.06s">Je conçois des sites et des applis avec l'IA pour régler des problèmes de terrain.</p>
@@ -389,6 +405,7 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
   </section>
 
   <section id="projets">
+    <div class="etape" id="etape-cale">
     <div class="sec-head reveal"><h2>Construit avec Claude</h2><p>Des outils nés du terrain, de mes randos et de mes candidatures.</p><a class="btn" href="projets/">Voir les projets en détail<svg class="i"><use href="#i-arrow"/></svg></a></div>
 
     <article class="feat cale reveal">
@@ -409,6 +426,9 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
       </div>
     </article>
 
+    </div>
+
+    <div class="etape" id="etape-hikeup">
     <article class="feat rando reveal">
       <figure class="shot duo">
         <img src="images/hikeup-parcours.jpg" width="1600" height="1290" loading="lazy" alt="HikeUp : le Tour du Mont-Blanc en 10 jours sur la carte, avec la distance et le dénivelé">
@@ -427,6 +447,9 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
       </div>
     </article>
 
+    </div>
+
+    <div class="etape" id="etape-portfolio">
     <article class="feat folio reveal">
       <figure class="shot">
         <img src="mars-horizon.jpg" width="1280" height="720" loading="lazy" alt="Lever de soleil sur l'horizon de Mars, tiré de l'intro du site">
@@ -449,9 +472,10 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
       <a class="proj crm reveal" href="projets/#crm"><span class="key">200+</span><h3>Suivi de candidatures</h3><p>Un site avec un pipeline, un suivi de plus de 200 entreprises et une veille quotidienne des offres.</p><span class="kind">Mini-CRM</span></a>
       <a class="proj rel reveal" style="--d:.05s" href="projets/#relances"><span class="key">J+10</span><h3>Relances à J+10</h3><p>Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.</p><span class="kind">Automatisation</span></a>
     </div>
+    </div>
   </section>
 
-  <section id="competences">
+  <section id="competences" class="etape">
     <div class="sec-head reveal"><h2>Compétences et formation</h2><p>Je code avec l'IA. Je ne suis pas développeur confirmé.</p></div>
     <div class="skills">
       <div class="reveal">
@@ -484,14 +508,17 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
     </div>
   </section>
 
-  <section id="parcours">
+  <section id="parcours" class="etape">
     <div class="chart-card">
       <h2>Mon parcours en dénivelé</h2>
       <span class="label">Chaque poste m'a fait monter d'un cran. Touchez un point.</span>
       <div class="profile" id="profile">
         <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id="massGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2783F" stop-opacity=".5"/><stop offset="1" stop-color="#E2783F" stop-opacity="0"/></linearGradient></defs>
-          <path class="mass" id="mass"/><path class="ridge" id="ridge"/>
+          <!-- Fondu aux deux bouts : la courbe continue vers la droite sans s'arrêter net -->
+          <defs><linearGradient id="fonduGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1060" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".045" stop-color="#fff"/><stop offset=".87" stop-color="#fff"/><stop offset=".94" stop-color="#777"/><stop offset="1" stop-color="#000"/></linearGradient>
+            <mask id="fondu" maskUnits="userSpaceOnUse" x="-10" y="-20" width="1080" height="340"><rect x="-10" y="-20" width="1080" height="340" fill="url(#fonduGrad)"/></mask></defs>
+          <g mask="url(#fondu)"><path class="mass" id="mass"/><path class="ridge" id="ridge"/></g>
         </svg>
       </div>
       <div class="caption" aria-live="polite"><b id="cap-title"></b><span id="cap-where"></span></div>
@@ -531,7 +558,7 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="etape">
     <div class="sec-head reveal"><h2>On en parle ?</h2><p>Je suis disponible dès maintenant. Le plus rapide, c'est le téléphone ou un message LinkedIn.</p></div>
     <div>
       <div class="cbox reveal"><span class="label">E-mail</span><span class="val" id="mail" data-contact="mail-txt"></span>
@@ -542,7 +569,7 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
         <div class="row-btns"><a class="btn dark" href="https://www.linkedin.com/in/nils-louvel" target="_blank" rel="noopener" data-track="linkedin_opened" data-where="contact"><svg class="i"><use href="#i-in"/></svg>Voir le profil<svg class="i"><use href="#i-arrow"/></svg></a></div></div>
     </div>
     <noscript><p class="foot-note">Activez JavaScript pour afficher mon e-mail et mon téléphone, ou écrivez-moi sur LinkedIn.</p></noscript>
-    <p class="foot-note">Nils Louvel, Caen. Construit avec l'aide de Claude Code.<br>Vidéo d'intro : données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0.<br>© 2026 Nils Louvel. Tous droits réservés.<br><a href="mentions-legales/">Mentions légales et confidentialité</a></p>
+    <p class="foot-note">Nils Louvel, Caen. Construit avec l'aide de Claude Code.<br>Vidéo d'intro : données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0.<br><a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Planètes : Solar System Scope, CC BY 4.0.</a> Terre : NASA Blue Marble.<br>© 2026 Nils Louvel. Tous droits réservés.<br><a href="mentions-legales/">Mentions légales et confidentialité</a></p>
   </section>
 </main>
 
@@ -837,6 +864,7 @@ document.addEventListener('click', function (e) {
     'E-mail': 'Email', 'Écrire': 'Write', 'Copier': 'Copy', 'Copié': 'Copied', 'Sélectionné': 'Selected',
     'Téléphone': 'Phone', 'Appeler': 'Call', 'Voir le profil': 'View profile',
     "Nils Louvel, Caen. Construit avec l'aide de Claude Code.": 'Nils Louvel, Caen, France. Built with the help of Claude Code.',
+    'Planètes : Solar System Scope, CC BY 4.0.': 'Planets: Solar System Scope, CC BY 4.0.', 'Terre : NASA Blue Marble.': 'Earth: NASA Blue Marble.',
     "Vidéo d'intro : données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0.": 'Intro video: Mars data from NASA (MOLA, Viking), Jaanga CC BY 4.0.',
     '© 2026 Nils Louvel. Tous droits réservés.': '© 2026 Nils Louvel. All rights reserved.',
     'Mentions légales et confidentialité': 'Legal notice and privacy',
@@ -899,14 +927,14 @@ document.addEventListener('click', function (e) {
 
   /* Profil de dénivelé, construit à partir des lignes du tableau */
   var rows = [].slice.call(document.querySelectorAll('#xp .row')).reverse();
-  var pts = [[0, 92]].concat(rows.map(function (r) { return [+r.dataset.x, +r.dataset.y]; })).concat([[100, 10]]);
+  var pts = [[0, 92]].concat(rows.map(function (r) { return [+r.dataset.x, +r.dataset.y]; })).concat([[106, 8]]);
   var d = 'M0 ' + pts[0][1] * 3;
   for (var p = 1; p < pts.length; p++) {
     var x0 = pts[p - 1][0] * 10, y0 = pts[p - 1][1] * 3, x1 = pts[p][0] * 10, y1 = pts[p][1] * 3, mx = (x0 + x1) / 2;
     d += ' C' + mx + ' ' + y0 + ' ' + mx + ' ' + y1 + ' ' + x1 + ' ' + y1;
   }
   document.getElementById('ridge').setAttribute('d', d);
-  document.getElementById('mass').setAttribute('d', d + ' L1000 300 L0 300 Z');
+  document.getElementById('mass').setAttribute('d', d + ' L1060 300 L0 300 Z');
   var prof = document.getElementById('profile'), capT = document.getElementById('cap-title'), capW = document.getElementById('cap-where');
   var wps = rows.map(function (r, i) {
     var b = document.createElement('button');
@@ -998,7 +1026,8 @@ document.addEventListener('click', function (e) {
     if (!target) return;
     e.preventDefault();
     var home = target.id === 'accueil';  // Accueil : tout en haut, sans la marge des sections
-    if (home) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (window.allerEtape) window.allerEtape(home ? 0 : target.getBoundingClientRect().top + scrollY);  // même mouvement que le défilement (etapes.js)
+    else if (home) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     try { history.replaceState(null, '', home ? location.pathname + location.search : link.getAttribute('href')); } catch (err) {}
   });
@@ -1015,5 +1044,7 @@ document.addEventListener('click', function (e) {
   });
 })();
 </script>
+<script src="planetes.js"></script>
+<script src="etapes.js"></script>
 </body>
 </html>
