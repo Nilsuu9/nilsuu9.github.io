@@ -199,11 +199,11 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
 .proj { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 270px; padding: 28px; border-radius: var(--r-xl); text-decoration: none; color: var(--fg);
   background: radial-gradient(120% 120% at 100% 0, var(--pc), transparent 70%), #110B09; transition: transform .25s var(--ease-out); }
 .proj:active { transform: scale(.985); }
-.proj.crm { grid-row: span 2; --pc: rgba(40, 92, 190, .62); --pa: #B9D4FF; }
+.proj.crm { container-type: inline-size; grid-row: span 2; --pc: rgba(40, 92, 190, .62); --pa: #B9D4FF; }
 .proj.rel { --pc: rgba(120, 70, 200, .55); --pa: #E2D3FF; }
 .proj.rdo { --pc: rgba(78, 107, 60, .8); --pa: #E9C46A; }
 .proj .key { font: 700 clamp(40px, 4.4vw, 60px)/1 var(--display); letter-spacing: -0.03em; color: var(--pa); margin-bottom: 28px; }
-.proj.crm .key { font-size: clamp(110px, 19vw, 260px); line-height: .84; letter-spacing: -0.04em; }
+.proj.crm .key { font-size: min(40cqw, 240px); line-height: .84; letter-spacing: -0.04em; }
 .proj h3 { font-size: 24px; margin-top: auto; }
 .proj.crm h3 { font-size: clamp(26px, 3vw, 36px); }
 .proj p { margin-top: 8px; max-width: 46ch; color: #D9CCC3; }
@@ -432,9 +432,9 @@ section + section { margin-top: clamp(88px, 12vw, 152px); }
   <section id="projets">
     <div class="sec-head reveal"><h2>Construit avec Claude</h2><p>J'utilise l'IA tous les jours pour automatiser ce qui peut l'être. Voici trois outils que j'ai faits moi-même.</p><a class="btn" href="projets/">Voir les projets en détail<svg class="i"><use href="#i-arrow"/></svg></a></div>
     <div class="projects">
-      <a class="proj crm reveal" href="projets/#crm"><span class="key">58</span><h3>Suivi de candidatures</h3><p>Un site avec un pipeline, une base de 58 entreprises caennaises et une veille quotidienne des offres.</p><span class="kind">Mini-CRM</span></a>
+      <a class="proj crm reveal" href="projets/#crm"><span class="key">200+</span><h3>Suivi de candidatures</h3><p>Un site avec un pipeline, un suivi de plus de 200 entreprises et une veille quotidienne des offres.</p><span class="kind">Mini-CRM</span></a>
       <a class="proj rel reveal" style="--d:.05s" href="projets/#relances"><span class="key">J+10</span><h3>Relances à J+10</h3><p>Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.</p><span class="kind">Automatisation</span></a>
-      <a class="proj rdo reveal" style="--d:.1s" href="projets/#rando"><span class="key">km + D+/100</span><h3>Appli de randonnée</h3><p>Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.</p><span class="kind">Vibe coding</span></a>
+      <a class="proj rdo reveal" style="--d:.1s" href="projets/#rando"><span class="key">HikeUp</span><h3>Appli de randonnée</h3><p>Pour préparer une rando : checklist du sac, import d'itinéraire GPX, profil de dénivelé et calcul de la nourriture.</p><span class="kind">Vibe coding</span></a>
     </div>
   </section>
 
@@ -755,8 +755,7 @@ document.addEventListener('click', function (e) {
       'I use AI every day to automate whatever can be automated. Here are three tools I built myself.',
     'Automatisation': 'Automation', 'Voir les projets en détail': 'See the projects in detail',
     'Suivi de candidatures': 'Job application tracker',
-    'Un site avec un pipeline, une base de 58 entreprises caennaises et une veille quotidienne des offres.': 'A site with a pipeline, a database of 58 companies in Caen and a daily scan of job offers.',
-    'km + D+/100': 'km + gain/100',
+    'Un site avec un pipeline, un suivi de plus de 200 entreprises et une veille quotidienne des offres.': 'A site with a pipeline, tracking of more than 200 companies and a daily scan of job offers.',
     'Relances à J+10': 'Follow-ups at D+10', 'J+10': 'D+10',
     'Un tracker Excel avec des statuts en couleur et une date de relance calculée toute seule, comme une cadence de prospection.':
       'An Excel tracker with color-coded statuses and a follow-up date that calculates itself, like a sales cadence.',
