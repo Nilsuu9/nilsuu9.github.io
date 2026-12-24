@@ -15,7 +15,7 @@
   var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cv = document.getElementById('espace'), img = document.querySelector('.mars');
   var gl = cv.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' });
-  var W = 0, H = 0, D = 1, qualite = 1.5, bornes = [], suivis = [], pos = null, voyage = 0, avant = 0, sale = true;
+  var W = 0, H = 0, HC = 0, MARGE = 0, D = 1, qualite = 1.5, bornes = [], suivis = [], pos = null, voyage = 0, avant = 0, sale = true;
 
   function borne(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function doux(a, b, v) { v = borne((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
@@ -23,9 +23,10 @@
 
   /* Où commence et finit chaque trajet, en pixels de défilement */
   function mesurer() {
-    W = cv.clientWidth; H = cv.clientHeight;
+    W = cv.clientWidth; H = cv.parentNode.clientHeight;
+    HC = cv.clientHeight; MARGE = -cv.offsetTop;  // sur téléphone, le dessin dépasse de l'écran pour passer sous les barres du navigateur
     D = Math.min(devicePixelRatio || 1, qualite);
-    var w = Math.round(W * D), h = Math.round(H * D);
+    var w = Math.round(W * D), h = Math.round(HC * D);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     var max = document.documentElement.scrollHeight - innerHeight, fin = 0;
     bornes = ETAPES.slice(1).map(function (e, i) {
@@ -126,8 +127,8 @@
     if (!T || alpha <= 0 || c.r < 1) return;
     var lo = (e.lon + temps * 1.1) * Math.PI / 180, la = e.lat * Math.PI / 180;
     var cl = Math.cos(lo), sl = Math.sin(lo), ca = Math.cos(la), sa = Math.sin(la);
-    gl.uniform2f(uni.uR, W * D, H * D);
-    gl.uniform4f(uni.uC, c.x * D, (H - c.y) * D, c.r * D, alpha);
+    gl.uniform2f(uni.uR, W * D, HC * D);
+    gl.uniform4f(uni.uC, c.x * D, (HC - MARGE - c.y) * D, c.r * D, alpha);
     gl.uniform1f(uni.uM, e.halo > 1.5 ? 2.3 : e.halo ? 1.3 : 1.02);
     // repère de l'écran vers repère de la planète : inclinaison (latitude) puis rotation (longitude)
     gl.uniformMatrix3fv(uni.uRot, false, [cl, 0, -sl, -sl * sa, ca, -cl * sa, sl * ca, sa, cl * ca]);

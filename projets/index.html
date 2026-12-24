@@ -58,6 +58,8 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 
 /* Fond */
 .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+/* Téléphone : le navigateur coupe ce fond fixe au bord de ses barres, on fond donc les bords */
+@media (pointer: coarse) { .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--bg), transparent 90px, transparent calc(100% - 90px), var(--bg)); } }
 .blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: 0.85; }
 .blob.b1 { background: radial-gradient(circle, var(--c1), transparent 62%); top: -25vmax; left: -15vmax; animation: drift1 26s ease-in-out infinite alternate; }
 .blob.b2 { background: radial-gradient(circle, var(--c2), transparent 62%); bottom: -30vmax; right: -20vmax; animation: drift2 32s ease-in-out infinite alternate; }
@@ -226,7 +228,7 @@ h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03
     <div>
       <div class="key reveal"><b>Calé</b></div>
       <h2 class="reveal" style="--d:.06s">L'appli qui place les groupes d'un parc de loisirs</h2>
-      <figure class="shot duo reveal"><img src="../images/cale-planning.jpg" width="1600" height="1000" loading="lazy" alt="Calé sur ordinateur : les groupes placés sur les tables de l'étage, heure par heure"><img class="phone" src="../images/cale-mobile.jpg" width="560" height="1212" loading="lazy" alt="Calé sur téléphone : les prochaines tables à préparer"><figcaption>Données fictives</figcaption></figure>
+      <figure class="shot duo reveal"><img src="../images/cale-planning.jpg" width="1600" height="860" loading="lazy" alt="Calé sur ordinateur : les groupes placés sur les tables du rez-de-chaussée, heure par heure"><img class="phone" src="../images/cale-mobile.jpg" width="560" height="1212" loading="lazy" alt="Calé sur téléphone : les prochaines tables à préparer"><figcaption>Données fictives</figcaption></figure>
       <div class="grid reveal" style="--d:.1s">
         <div class="col"><h3>Le besoin</h3>
           <p>Placer les anniversaires à la main sur 13 tables et 2 étages prenait beaucoup de temps.</p></div>
@@ -330,7 +332,7 @@ h2 { font-size: clamp(34px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.03
     'Mon rôle': 'My role', "J'ai créé l'appli, je la gère et je la distribue.": 'I created the app, and I manage and distribute it.',
     'Le placement automatique des groupes': 'Automatic seating of groups', 'Une vue par étage': 'A view per floor',
     "Des notifications à l'équipe": 'Team notifications', 'Un accès par rôle': 'Role-based access', 'Données fictives': 'Fictional data',
-    "Calé sur ordinateur : les groupes placés sur les tables de l'étage, heure par heure": 'Calé on a computer: groups assigned to the upstairs tables, hour by hour',
+    "Calé sur ordinateur : les groupes placés sur les tables du rez-de-chaussée, heure par heure": 'Calé on a computer: groups assigned to the ground-floor tables, hour by hour',
     'Calé sur téléphone : les prochaines tables à préparer': 'Calé on a phone: the next tables to set up',
     'Tour du Mont-Blanc. Tracé © OpenStreetMap, carte © IGN': 'Tour du Mont Blanc. Route © OpenStreetMap, map © IGN',
     'HikeUp : le Tour du Mont-Blanc en 10 jours sur la carte, avec la distance et le dénivelé': 'HikeUp: the Tour du Mont Blanc over 10 days on the map, with distance and elevation gain',
