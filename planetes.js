@@ -15,7 +15,7 @@
   var reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cv = document.getElementById('espace'), img = document.querySelector('.mars');
   var gl = cv.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' });
-  var W = 0, H = 0, HC = 0, MARGE = 0, D = 1, qualite = 1.5, bornes = [], suivis = [], pos = null, voyage = 0, avant = 0, sale = true;
+  var W = 0, H = 0, HC = 0, MARGE = 0, D = 1, qualite = 1.5, bornes = [], suivis = [], pos = null, defile = 0, voyage = 0, avant = 0, sale = true;
 
   function borne(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function doux(a, b, v) { v = borne((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
@@ -57,7 +57,7 @@
     var e = ETAPES[i], tel = W < 720, m = e.m;
     var base = Math.min(W * (tel ? 1.05 : .62), H);
     var c = tel ? { x: m[0] * W, y: m[1] * H, r: m[2] * base } : { x: e.x * W, y: e.y * H, r: e.r * base };
-    c.y -= borne(scrollY - suivis[i].haut, 0, suivis[i].reste);
+    c.y -= borne(defile - suivis[i].haut, 0, suivis[i].reste);
     return c;
   }
 
@@ -173,15 +173,17 @@
     requestAnimationFrame(boucle);
     if (document.hidden || !W) return;
     var cible = progression(), dt = Math.min((ms - avant) / 1000, .1); avant = ms;
-    if (reduit) { cible = Math.round(cible); if (cible === pos && !sale) return; pos = cible; sale = false; rendre(0, 0); return; }
-    if (pos === null) pos = cible;
+    if (reduit) { defile = scrollY; cible = Math.round(cible); if (cible === pos && !sale) return; pos = cible; sale = false; rendre(0, 0); return; }
+    if (pos === null) { pos = cible; defile = scrollY; }
     var ecart = cible - pos, bouge = Math.abs(ecart) > .0004;
+    // dans une étape plus haute que l'écran, la planète suit la page en douceur : les crans de la molette ne se voient plus
+    var retard = scrollY - defile, suit = Math.abs(retard) > .1; defile = suit ? defile + retard * (1 - Math.exp(-dt * 8)) : scrollY;
     // à l'arrêt : la rotation lente se contente de 20 images par seconde
-    if (!bouge && !sale && ms - dernier < 48) return;
+    if (!bouge && !suit && !sale && ms - dernier < 48) return;
     var pas = ecart * (1 - Math.exp(-dt * 7)); pos = bouge ? pos + pas : cible;
     // les étoiles s'éloignent pendant le dézoom, puis filent vers nous à l'approche
     var u = pos % 1, sens = Math.cos(u * Math.PI); var dv = -pas * sens * 1.1; voyage += dv;
-    if (bouge) { lents = dt > .034 ? lents + 1 : Math.max(0, lents - 1); if (lents > 25 && qualite > .8) { qualite -= .35; lents = 0; mesurer(); } }
+    if (bouge || suit) { lents = dt > .034 ? lents + 1 : Math.max(0, lents - 1); if (lents > 25 && qualite > .8) { qualite -= .35; lents = 0; mesurer(); } }
     sale = false; dernier = ms; rendre(ms / 1000, borne(dv * 5, -.12, .12));
   }
 
