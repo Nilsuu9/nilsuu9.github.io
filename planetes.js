@@ -1,11 +1,11 @@
 /* Voyage entre les planètes : une étape par partie de la page.
    Réglages (fractions de l'écran, y vers le bas) : x, y = centre, r = rayon, l = direction de la lumière (droite, haut, vers nous),
-   lon/lat = face visible en degrés, dim = luminosité, m = réglages pour téléphone [x, y, r, dim]. */
+   lon/lat = face visible en degrés, dim = luminosité, roulis = inclinaison en degrés, anneau = force de l'anneau, m = réglages pour téléphone [x, y, r, dim]. */
 (function () {
   var ETAPES = [
     { sel: '.hero',            tex: 'mars',    lon: -72, lat: -38, l: [.1, .75, .65],  air: [.95, .55, .36], halo: .5, dim: 1, relief: 1.2, teinte: [.66, .82, .74], gris: .42 },
     { sel: '#etape-cale',      tex: 'terre',   x: .36, y: 1.44, r: .56, lon: 12,  lat: -22, l: [-.35, .8, .45],  air: [.35, .62, 1],   halo: 1,  dim: .85, relief: .3, m: [1.0, .10, .28, .6] },
-    { sel: '#etape-hikeup',    tex: 'lune',    x: .14, y: 1.42, r: .50, lon: -12, lat: -42, l: [-.55, .8, .22],  air: [.8, .8, .85],   halo: 0,  dim: .8, relief: 1.6, m: [.10, .06, .26, .5] },
+    { sel: '#etape-hikeup',    tex: 'saturne', x: .07, y: 1.13, r: .32, lon: 0,   lat: 14,  roulis: 42, anneau: .5, l: [-.3, .7, .62], air: [1, .84, .5], halo: 0, dim: .72, relief: 0, m: [1.04, .53, .16, .6] },
     { sel: '#etape-portfolio', tex: 'venus',   x: 1.04, y: -.03, r: .25, lon: 60,  lat: 6,   l: [-.55, .3, .5],   air: [1, .78, .42],   halo: 1,  dim: .7, relief: .5, gris: .5, teinte: [1.02, .98, .86], m: [1.02, .06, .30, .5] },
     { sel: '#competences',     tex: 'mercure', x: 1.05, y: .84, r: .38, lon: 10,  lat: 0,   l: [.35, .82, .3],   air: [.8, .75, .7],   halo: 0,  dim: .75, relief: 1.2, m: [1.08, .84, .36, .5] },
     { sel: '#parcours',        tex: 'soleil',  x: .90, y: .20, r: .045, lon: 90,  lat: 0,   l: [0, 0, 1],        air: [1, .55, .2],    halo: 2,  dim: 1, relief: 0, m: [.90, .15, .05, .9] },
@@ -65,9 +65,12 @@
      Safari ignore les couleurs plus fortes que leur transparence : l'alpha des halos et des étoiles suit donc leur éclat. */
   var pPlanete, pEtoiles, uni = {}, uniE = {}, tex = [];
   var VS = '#version 300 es\nuniform vec2 uR;uniform vec4 uC;uniform float uM;out vec2 p;void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;p=q*uM;vec2 s=(uC.xy+p*uC.z)/uR*2.-1.;gl_Position=vec4(s,0.,1.);}';
-  var FS = '#version 300 es\nprecision highp float;in vec2 p;out vec4 o;uniform sampler2D uT;uniform vec4 uC;uniform vec3 uL,uAir,uTe;uniform mat3 uRot;uniform float uDim,uHalo,uRel,uOk,uGris;' +
+  var FS = '#version 300 es\nprecision highp float;in vec2 p;out vec4 o;uniform sampler2D uT;uniform vec4 uC;uniform vec3 uL,uAir,uTe;uniform mat3 uRot;uniform float uDim,uHalo,uRel,uOk,uGris,uAn;' +
     'vec2 carte(vec3 n){return vec2(atan(n.x,n.z)/6.2831853+.5,.5-asin(clamp(n.y,-1.,1.))/3.14159265);}' +
     'vec3 lire(vec2 u,vec2 a,vec2 b){return textureGrad(uT,u,a,b).rgb;}' +
+    // anneau : opacité selon la distance au centre (en rayons de la planète), avec le trou sombre entre les deux grandes bandes
+    'float bande(float r,float f){float a=smoothstep(1.24-f,1.24+f,r)*(1.-smoothstep(2.27-f,2.27+f,r));float v=mix(.28,1.,smoothstep(1.48,1.58,r));v*=1.-.88*smoothstep(1.93-f,1.95+f,r)*(1.-smoothstep(2.01-f,2.03+f,r));v*=mix(1.,.68,smoothstep(2.,2.04,r));' +
+    'return a*v*(.84+.1*sin(r*61.)+.06*sin(r*149.+1.));}' +
     'void main(){float d=length(p);vec3 L=normalize(uL);float px=1.3/uC.z;vec3 col=vec3(0.);float al=smoothstep(1.,1.-px,d);' +
     'vec3 n=vec3(p,sqrt(max(1.-d*d,0.0004)));vec3 b=uRot*n;vec2 u=carte(b);vec2 dx=dFdx(u),dy=dFdy(u);dx.x-=round(dx.x);dy.x-=round(dy.x);' +
     'if(d<1.+px){vec3 t=mix(vec3(.4),lire(u,dx,dy),uOk);' +
@@ -78,7 +81,11 @@
     'float bord=pow(1.-n.z,3.2);col+=uAir*bord*smoothstep(-.25,.7,nl)*.85*min(uHalo,1.);}}' +
     'float ext=0.;if(uHalo>0.){float cote=uHalo>1.5?1.:smoothstep(-.45,.8,dot(normalize(p+1e-5),normalize(L.xy+1e-4))*.75+L.z*.35);' +
     'float e=max(d-1.,0.);ext=(uHalo>1.5?exp(-e*4.2)*.75*smoothstep(1.3,.4,e):exp(-e*26.)*.55*smoothstep(.3,.05,e))*cote*(1.-al);}' +
-    'col=pow(clamp(col*uDim,0.,1.),vec3(.86));vec3 c=min(col*al+uAir*ext*uDim,1.);o=vec4(c,max(al,max(c.r,max(c.g,c.b))))*uC.w;}';
+    'vec3 N=vec3(0.,1.,0.)*uRot;if(uAn>0.&&d<1.){float t=-dot(n,N)/dot(L,N);if(t>0.)col*=1.-.55*bande(length(n+L*t),.02);}' +
+    'col=pow(clamp(col*uDim,0.,1.),vec3(.86));vec3 c=min(col*al+uAir*ext*uDim,1.);float a=max(al,max(c.r,max(c.g,c.b)));' +
+    // le plan de l'anneau coupe la vue : devant la planète en bas, caché derrière elle en haut, avec l'ombre de la planète dessus
+    'if(uAn>0.){vec3 q=vec3(p,-dot(p,N.xy)/N.z);float r=length(q),v=bande(r,max(fwidth(r),.004))*uAn;if(d<1.&&q.z<n.z)v*=1.-al;float t=dot(q,L);if(t<0.)v*=mix(.12,1.,smoothstep(.96,1.04,length(q-L*t)));' +
+    'c=c*(1.-v)+uAir*uDim*v*.8;a=a*(1.-v)+v;}o=vec4(c,a)*uC.w;}';
   var VE = '#version 300 es\nuniform vec2 uR;uniform float uZ,uV;out float a;float h(float n){return fract(sin(n*91.17)*47453.5);}' +
     'void main(){float i=float(gl_VertexID>>1),b=float(gl_VertexID&1);vec2 c=vec2(h(i+1.),h(i+7.3))*2.-1.;float z0=fract(h(i+3.7)-uZ);float z=clamp(z0+uV*b,.04,1.2);' +
     'z0=max(z0,.04);vec2 s=c*.55/z;if(b>.5)s+=vec2(1.6,0.)/uR*2.;gl_Position=vec4(s,0.,1.);a=smoothstep(1.,.75,z0)*smoothstep(.04,.2,z0)*(.25+.6*h(i+5.1));}';
@@ -126,14 +133,14 @@
     var e = ETAPES[i], T = tex[i];
     if (!T || alpha <= 0 || c.r < 1) return;
     var lo = (e.lon + temps * 1.1) * Math.PI / 180, la = e.lat * Math.PI / 180;
-    var cl = Math.cos(lo), sl = Math.sin(lo), ca = Math.cos(la), sa = Math.sin(la);
+    var cl = Math.cos(lo), sl = Math.sin(lo), ca = Math.cos(la), sa = Math.sin(la), ro = (e.roulis || 0) * Math.PI / 180, cr = Math.cos(ro), sr = Math.sin(ro);
     gl.uniform2f(uni.uR, W * D, HC * D);
     gl.uniform4f(uni.uC, c.x * D, (HC - MARGE - c.y) * D, c.r * D, alpha);
-    gl.uniform1f(uni.uM, e.halo > 1.5 ? 2.3 : e.halo ? 1.3 : 1.02);
-    // repère de l'écran vers repère de la planète : inclinaison (latitude) puis rotation (longitude)
-    gl.uniformMatrix3fv(uni.uRot, false, [cl, 0, -sl, -sl * sa, ca, -cl * sa, sl * ca, sa, cl * ca]);
+    gl.uniform1f(uni.uM, e.halo > 1.5 || e.anneau ? 2.3 : e.halo ? 1.3 : 1.02);
+    // repère de l'écran vers repère de la planète : roulis, inclinaison (latitude) puis rotation (longitude)
+    gl.uniformMatrix3fv(uni.uRot, false, [cr * cl + sr * sl * sa, -sr * ca, -cr * sl + sr * cl * sa, sr * cl - cr * sl * sa, cr * ca, -sr * sl - cr * cl * sa, sl * ca, sa, cl * ca]);
     gl.uniform3fv(uni.uL, e.l); gl.uniform3fv(uni.uAir, e.air); gl.uniform3fv(uni.uTe, e.teinte || [1, 1, 1]);
-    gl.uniform1f(uni.uDim, dim); gl.uniform1f(uni.uGris, e.gris || 0); gl.uniform1f(uni.uHalo, e.halo); gl.uniform1f(uni.uRel, e.relief); gl.uniform1f(uni.uOk, T.ok);
+    gl.uniform1f(uni.uDim, dim); gl.uniform1f(uni.uGris, e.gris || 0); gl.uniform1f(uni.uHalo, e.halo); gl.uniform1f(uni.uRel, e.relief); gl.uniform1f(uni.uOk, T.ok); gl.uniform1f(uni.uAn, e.anneau || 0);
     gl.bindTexture(gl.TEXTURE_2D, T.t);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
