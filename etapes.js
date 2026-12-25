@@ -45,7 +45,7 @@
   }
 
   function lire() {
-    var y = scrollY, r = etapes.map(function (e) { var b = e.getBoundingClientRect(); return { haut: Math.round(b.top + y), h: b.height - innerHeight < 44 ? Math.min(b.height, innerHeight) : b.height }; });  // moins de 44 px qui dépassent : c'est la marge du bas, on l'ignore
+    var y = scrollY, r = etapes.map(function (e) { var b = e.getBoundingClientRect(); return { haut: Math.round(b.top + y), h: b.height - innerHeight < 36 ? Math.min(b.height, innerHeight) : b.height }; });  // moins de 36 px qui dépassent : c'est la marge du bas, on l'ignore
     var k = 0; r.forEach(function (e, i) { if (e.haut <= y + 3) k = i; });
     return { r: r, k: k, y: y, bas: Math.min(Math.max(r[k].haut, r[k].haut + r[k].h - innerHeight), hautMax()) };
   }

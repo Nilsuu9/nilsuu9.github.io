@@ -35,6 +35,8 @@
   --body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
   --r-xl: 28px; --r-md: 14px;
   --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  /* Espaces : une seule échelle, 4 8 12 16 24 32 48 64 96. --bord = marge des côtés, --bloc = entre deux grands blocs. */
+  --bord: 24px; --bloc: clamp(48px, 7vw, 96px);
   color-scheme: dark;
 }
 
@@ -98,7 +100,7 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 #intro.ready .intro-title { opacity: 1; transform: none; }
 #intro.out { opacity: 0; pointer-events: none; }
 #intro .lang { position: absolute; left: 50%; bottom: max(56px, calc(env(safe-area-inset-bottom) + 36px)); transform: translate(-50%, 12px);
-  display: flex; align-items: center; gap: 14px; opacity: 0; pointer-events: none; transition: opacity .8s ease, transform .8s ease; }
+  display: flex; align-items: center; gap: 16px; opacity: 0; pointer-events: none; transition: opacity .8s ease, transform .8s ease; }
 #intro.ready .lang { transition-delay: .9s; }
 #intro.ready .lang { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 #intro .lang button { min-height: 50px; min-width: 128px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--glass-border);
@@ -113,23 +115,23 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
   box-shadow: inset 0 1px 0 var(--glass-shine), inset 0 -1px 0 rgba(255,255,255,0.08), var(--shadow); }
 
 /* Barre du haut */
-.topbar { position: fixed; z-index: 20; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
-  width: min(1240px, calc(100% - 24px)); border-radius: 999px; padding: 8px 8px 8px 16px;
+.topbar { position: fixed; z-index: 20; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  width: min(1248px, calc(100% - 32px)); border-radius: 999px; padding: 8px 8px 8px 16px;
   display: flex; align-items: center; gap: 12px; }
 .avatar { width: 38px; height: 38px; display: block; flex: none; }
 .who { font: 600 15px var(--display); white-space: nowrap; }
 .who small { display: block; font: 400 12px var(--body); color: var(--muted); }
-.status { margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 999px;
+.status { margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 999px;
   background: var(--glass-strong); border: 1px solid var(--glass-border); font-size: 14px; color: var(--muted); }
-.orb { width: 10px; height: 10px; margin-left: 6px; border-radius: 50%; flex: none; background: var(--orange); }
+.orb { width: 10px; height: 10px; margin-left: 8px; border-radius: 50%; flex: none; background: var(--orange); }
 
 /* Rail d'icônes (ordinateur) */
-.rail { position: fixed; z-index: 15; left: max(18px, env(safe-area-inset-left)); top: 50%; transform: translateY(-50%);
-  box-sizing: border-box; width: 60px; overflow: hidden; border-radius: 30px; padding: 8px; display: none; flex-direction: column; gap: 6px;
+.rail { position: fixed; z-index: 15; left: max(16px, env(safe-area-inset-left)); top: 50%; transform: translateY(-50%);
+  box-sizing: border-box; width: 60px; overflow: hidden; border-radius: 30px; padding: 8px; display: none; flex-direction: column; gap: 8px;
   transition: width .28s var(--ease-out); }
 /* Au survol (ou au clavier), le rail s'élargit et laisse voir les noms, coupés jusque-là */
 .rail:hover, .rail:focus-within { width: 200px; }
-.rail a { display: flex; align-items: center; gap: 14px; height: 42px; padding-left: 12px; border-radius: 21px; color: var(--muted); text-decoration: none; transition: background .25s, color .25s; }
+.rail a { display: flex; align-items: center; gap: 16px; height: 42px; padding-left: 12px; border-radius: 21px; color: var(--muted); text-decoration: none; transition: background .25s, color .25s; }
 .rail a:hover, .rail a.on { color: var(--fg); }
 .rail a.on { background: var(--glass-strong); box-shadow: inset 0 1px 0 var(--glass-shine), 0 4px 10px rgba(0,0,0,.08); }
 .rail a span { white-space: nowrap; font-size: 14px; font-weight: 500; opacity: 0; transition: opacity .25s; }
@@ -143,11 +145,11 @@ main { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
   --bord: 0%; --haut: #000, #000 66%; background: url(mars-horizon.jpg) 58% 50% / cover;
   mask: linear-gradient(var(--haut), transparent 97%), linear-gradient(90deg, transparent, #000 var(--bord), #000 calc(100% - var(--bord)), transparent); mask-composite: intersect; }
 .hero h1 { font-size: clamp(44px, 7.4vw, 96px); line-height: .98; letter-spacing: -0.035em; }
-.hero .cand { margin-top: 18px; max-width: 26ch; font: 600 clamp(21px, 2.5vw, 32px)/1.2 var(--display); letter-spacing: -0.02em; color: var(--orange); text-wrap: balance; }
-.hero #accroche, .hero #phrase-entreprise { max-width: 44ch; margin-top: 18px; font-size: clamp(17px, 1.4vw, 19px); }
-.hero #phrase-entreprise { margin-top: 10px; }
-.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.btn { min-height: 46px; white-space: nowrap; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 20px;
+.hero .cand { margin-top: 16px; max-width: 26ch; font: 600 clamp(21px, 2.5vw, 32px)/1.2 var(--display); letter-spacing: -0.02em; color: var(--orange); text-wrap: balance; }
+.hero #accroche, .hero #phrase-entreprise { max-width: 44ch; margin-top: 16px; font-size: clamp(17px, 1.4vw, 19px); }
+.hero #phrase-entreprise { margin-top: 12px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn { min-height: 46px; white-space: nowrap; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 24px;
   font: 600 14.5px var(--display); text-decoration: none; cursor: pointer; border: 1px solid var(--glass-border); background: rgba(24, 15, 11, .72);
   transition: transform .16s var(--ease-out), background .2s ease; }
 .btn.dark { background: var(--cta); color: var(--cta-ink); border-color: transparent; }
@@ -156,7 +158,7 @@ main { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
 /* Titres et textes communs */
 /* Une étape = un écran au moins. Plus haute que l'écran, elle défile normalement (voir etapes.js). */
 .etape { min-height: 100svh; }
-.etape:not(.hero) { display: flex; flex-direction: column; justify-content: center; padding: calc(100px + env(safe-area-inset-top, 0px)) 0 40px; }
+.etape:not(.hero) { display: flex; flex-direction: column; justify-content: center; padding: calc(104px + env(safe-area-inset-top, 0px)) 0 32px; }
 main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
 .btn, .proj { text-shadow: none; }
 .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 32px; }
@@ -166,10 +168,10 @@ main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
 
 /* Profil de dénivelé : la pièce centrale, en pleine largeur. La ligne se trace une fois, puis les points apparaissent. */
 .chart-card h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.03em; }
-#parcours .sec-head { margin-top: clamp(64px, 9vw, 112px); }
+#parcours .sec-head { margin-top: var(--bloc); }
 #parcours .sec-head h2 { font-size: clamp(26px, 3vw, 36px); }
-.chart-card .label { display: block; margin-top: 6px; }
-.profile { position: relative; height: clamp(230px, 32vw, 400px); margin-top: 28px; }
+.chart-card .label { display: block; margin-top: 8px; }
+.profile { position: relative; height: clamp(230px, 32vw, 400px); margin-top: 32px; }
 .profile svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .profile .ridge { fill: none; stroke: var(--teal); stroke-width: 3; vector-effect: non-scaling-stroke; }
 .profile .mass { fill: url(#massGrad); }
@@ -183,7 +185,7 @@ main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
 .wp[aria-pressed="true"] i { background: var(--teal); transform: scale(1.4); }
 .wp[aria-pressed="true"] span { color: var(--fg); }
 .wp.summit[aria-pressed="true"] i { background: var(--orange); }
-.caption { min-height: 56px; margin-top: 20px; }
+.caption { min-height: 56px; margin-top: 24px; }
 .caption b { font: 700 20px var(--display); }
 .caption span { display: block; color: var(--muted); }
 .js .chart-card:not(.in) .profile svg { clip-path: inset(-20px 100% -20px -20px); }
@@ -192,16 +194,16 @@ main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
 .js .chart-card:not(.in) .wp { opacity: 0; }
 
 /* Chiffres : posés sur le fond, le plus fort en plus grand */
-.stats { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 0 40px; margin-top: clamp(56px, 7vw, 88px); }
+.stats { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 0 48px; margin-top: var(--bloc); }
 /* Trois rangées communes : nombres, phrases et entreprises restent alignés */
 .stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
 .stat b { display: block; align-self: end; font: 700 clamp(34px, 4vw, 52px)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .stat:first-child b { font-size: clamp(60px, 8.6vw, 112px); color: var(--teal); }
-.stat p { margin-top: 10px; font-size: 15px; max-width: 24ch; }
+.stat p { margin-top: 12px; font-size: 15px; max-width: 24ch; }
 .stat > span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
 
 /* Expériences */
-.thead, .row > summary { display: grid; grid-template-columns: 150px minmax(0, 1.5fr) minmax(0, 1.2fr) 100px 90px 24px; gap: 16px; align-items: center; padding: 20px 16px; }
+.thead, .row > summary { display: grid; grid-template-columns: 150px minmax(0, 1.5fr) minmax(0, 1.2fr) 100px 90px 24px; gap: 16px; align-items: center; padding: 16px; }
 .thead { font-size: 13px; color: var(--muted); padding-block: 0 12px; }
 .row { border-top: 1px solid var(--line); }
 .row > summary { list-style: none; cursor: pointer; border-radius: var(--r-md); transition: background .2s ease; }
@@ -222,7 +224,7 @@ main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
 }
 
 /* Projets principaux : image d'un côté, explication de l'autre, un sur deux inversé */
-.feat { --pa: var(--orange); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+.feat { --pa: var(--orange); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 64px); align-items: center; }
 .feat.cale { --pa: #FFA3C4; }
 .feat.rando { --pa: #E9C46A; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 .feat.rando .shot { order: 1; }
@@ -230,20 +232,20 @@ main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
 .shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .feat.rando .shot img:not(.phone) { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 0; }
 .shot.duo { padding: 0 9% 7% 0; }
-.shot .phone { position: absolute; right: 0; bottom: 26px; width: 25%; border-radius: 16px; box-shadow: 0 0 0 5px #17100D, 0 24px 50px rgba(0, 0, 0, .55); }
-.shot figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.shot .phone { position: absolute; right: 0; bottom: 24px; width: 25%; border-radius: 16px; box-shadow: 0 0 0 5px #17100D, 0 24px 50px rgba(0, 0, 0, .55); }
+.shot figcaption { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
 .shot.duo figcaption { max-width: 70%; }
 .feat h3 { font-size: clamp(38px, 5vw, 64px); line-height: 1; letter-spacing: -0.035em; color: var(--pa); }
 .feat h3 a { text-decoration: none; }
 .feat .tag { margin-top: 12px; font: 600 clamp(18px, 1.7vw, 21px)/1.3 var(--display); }
-.feat dl { margin: 24px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 20px; }
+.feat dl { margin: 24px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 24px; }
 .feat dt { color: var(--pa); font-weight: 500; font-size: 15px; line-height: 1.65; }
 .feat dd { margin: 0; color: #D9CCC3; text-wrap: pretty; }
-.others { margin: clamp(28px, 4svh, 44px) 0 14px; }
+.others { margin: 24px 0 16px; }
 
 /* Autres projets, en plus petit. Chacun a la couleur de sa page de détail. */
 .projects { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
-.proj { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 230px; padding: 26px; border-radius: var(--r-xl); text-decoration: none; color: var(--fg);
+.proj { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 230px; padding: 24px; border-radius: var(--r-xl); text-decoration: none; color: var(--fg);
   background: radial-gradient(120% 120% at 100% 0, var(--pc), transparent 70%), #110B09; transition: transform .25s var(--ease-out); }
 .proj:active { transform: scale(.985); }
 .proj.crm { --pc: rgba(40, 92, 190, .62); --pa: #B9D4FF; }
@@ -251,24 +253,20 @@ main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
 .proj .key { font: 700 clamp(36px, 3.8vw, 50px)/1 var(--display); letter-spacing: -0.03em; color: var(--pa); margin-bottom: 24px; }
 .proj h3 { font-size: 22px; margin-top: auto; }
 .proj p { margin-top: 8px; max-width: 46ch; color: #D9CCC3; }
-.proj .kind { margin-top: 14px; font-size: 14px; color: var(--pa); }
+.proj .kind { margin-top: 16px; font-size: 14px; color: var(--pa); }
 
-/* Compétences */
-.skills { display: grid; gap: 56px clamp(40px, 7vw, 104px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
-.sub { font: 600 20px/1.3 var(--display); color: var(--fg); margin: 40px 0 14px; }
-.sub:first-child { margin-top: 0; }
-.list { display: grid; gap: 18px; }
-.chips + .list { margin-top: 20px; }
-.item strong { display: block; font-weight: 500; font-size: 17px; }
-.item span { font-size: 15px; color: var(--muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); font-size: 17px; }
-.chips .hot { color: var(--teal); font-weight: 700; }
-.langs { display: flex; flex-wrap: wrap; gap: 12px 48px; }
-.langs b { font: 700 36px/1 var(--display); letter-spacing: -0.02em; margin-right: 10px; }
-.langs span { color: var(--muted); }
+/* Compétences : chaque bande a son titre à gauche et deux colonnes à droite, toutes alignées entre elles */
+.others { font: 600 20px/1.3 var(--display); color: var(--fg); }
+.bande { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 16px 48px; align-items: baseline; padding: 32px 0; border-top: 1px solid var(--line); }
+.bande:last-child { padding-bottom: 0; }
+.bande > h3 { font: 600 24px/1.2 var(--display); }
+.bande .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
+.item strong { display: block; font: 600 17px/1.4 var(--display); }
+.item span { display: block; margin-top: 4px; }
+.item .preuve { font-size: 15px; color: var(--muted); }
 
 /* Contact */
-.cbox { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
+.cbox { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 12px 16px; align-items: center; padding: 24px 0; border-top: 1px solid var(--line); }
 .cbox .val { font: 600 clamp(22px, 3.6vw, 44px)/1.1 var(--display); letter-spacing: -0.025em; overflow-wrap: anywhere; }
 .cbox .row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .foot-note { margin-top: 48px; font-size: 14px; color: var(--muted); }
@@ -278,22 +276,22 @@ main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
 #contact-modal::backdrop { background: rgba(7, 4, 3, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 #contact-modal[open] .sheet { animation: pop .28s var(--ease-out); }
 @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
-#contact-modal .sheet { border-radius: 28px; padding: 26px; display: grid; gap: 12px; background: rgba(22, 12, 8, 0.72); }
-#contact-modal h2 { font-size: 28px; padding-right: 40px; }
+#contact-modal .sheet { border-radius: 28px; padding: 24px; display: grid; gap: 12px; background: rgba(22, 12, 8, 0.72); }
+#contact-modal h2 { font-size: 28px; padding-right: 48px; }
 #contact-modal .close { padding: 0; position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-border);
   background: var(--glass-strong); color: var(--muted); cursor: pointer; display: grid; place-items: center; }
-.mrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 16px 0 4px; border-top: 1px solid var(--line); }
+.mrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 0 4px; border-top: 1px solid var(--line); }
 .mrow .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(226,120,63,0.14); color: var(--teal); flex: none; }
 .mrow .txt { flex: 1; min-width: 150px; }
 .mrow .txt span { display: block; font-size: 13px; color: var(--muted); }
 .mrow .txt b { font: 600 16px var(--display); overflow-wrap: anywhere; }
 .mrow .acts { display: flex; gap: 8px; }
-.mrow .btn { min-height: 40px; font-size: 14px; padding: 0 14px; }
+.mrow .btn { min-height: 40px; font-size: 14px; padding: 0 16px; }
 
 
 /* Dock du bas : seulement sur téléphone et tablette ; sur grand écran le rail de gauche le remplace */
-.dock { position: fixed; z-index: 20; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-  border-radius: 999px; padding: 6px; display: flex; align-items: center; gap: 2px; max-width: calc(100% - 20px); }
+.dock { position: fixed; z-index: 20; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  border-radius: 999px; padding: 4px; display: flex; align-items: center; gap: 4px; max-width: calc(100% - 32px); }
 .dock a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 48px; min-height: 48px;
   padding: 4px 8px; border-radius: 999px; text-decoration: none; color: var(--muted); font-size: 10.5px; font-weight: 500; transition: background .3s, color .3s; }
 .dock a.on { background: var(--glass-strong); color: var(--fg); box-shadow: inset 0 1px 0 var(--glass-shine), 0 4px 12px rgba(0,0,0,.1); }
@@ -326,38 +324,37 @@ main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
   .dock { display: none; }
   main { width: min(1200px, calc(100% - 200px)); }
 }
-/* Écrans d'ordinateur : resserré pour que « Ce portfolio » et « Compétences » tiennent sur un écran */
+/* Écrans d'ordinateur : resserré pour que « Ce portfolio » tienne sur un écran */
 @media (min-width: 861px) {
-  .proj { min-height: 176px; padding: 20px 24px; } .proj .key { margin-bottom: 16px; }
-  .sub { margin: 26px 0 10px; } .list { gap: 12px; } .skills .sub:first-child { margin-top: 0; }
+  .proj { min-height: 176px; padding: 24px 24px; } .proj .key { margin-bottom: 16px; }
 }
 @media (max-width: 1099px) { .etape:not(.hero) { padding-bottom: 104px; } }
 @media (max-width: 860px) {
-  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
-  .stat:first-child { grid-column: 1 / -1; margin-bottom: 36px; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+  .stat:first-child { grid-column: 1 / -1; margin-bottom: 32px; }
   .thead { display: none; }
-  .row > summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "job st" "place type" "yr chev"; gap: 4px 12px; padding: 18px 0; }
+  .row > summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "job st" "place type" "yr chev"; gap: 4px 12px; padding: 16px 0; }
   .row .job { grid-area: job; } .row .place { grid-area: place; } .row .yr { grid-area: yr; }
   .row .st { grid-area: st; justify-self: end; } .row .type { grid-area: type; justify-self: end; } .row .chev { grid-area: chev; justify-self: end; }
-  .row ul { padding: 4px 0 22px 20px; }
-  .projects, .skills, .feat, .feat.rando { grid-template-columns: minmax(0, 1fr); }
+  .row ul { padding: 4px 0 24px 20px; }
+  .projects, .bande, .bande .items, .feat, .feat.rando { grid-template-columns: minmax(0, 1fr); }
   .feat.rando .shot { order: 0; }
   .cbox { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  main { width: calc(100% - 40px); }
+  main { width: calc(100% - 2 * var(--bord)); }
   .status { display: none; }
   .topbar .who { margin-right: auto; }
-  .hero { padding-top: calc(108px + env(safe-area-inset-top)); }
+  .hero { padding-top: calc(104px + env(safe-area-inset-top)); }
   /* Image descendue : le texte est plus haut que large, le soleil doit rester en dessous */
   .mars { top: 14svh; --haut: transparent, #000 22%, #000 78%; }
-  .stats { gap: 0 14px; }
+  .stats { gap: 0 16px; }
   .stat b { font-size: 30px; }
   .stat p { font-size: 14px; }
-  .proj { padding: 22px; min-height: 230px; }
+  .proj { padding: 24px; min-height: 230px; }
   .wp span { font-size: 12.5px; }
 }
-@media (max-width: 360px) { .topbar { padding-left: 12px; gap: 8px; } .btn { padding: 0 14px; font-size: 14px; } }
+@media (max-width: 360px) { .topbar { padding-left: 12px; gap: 8px; } .btn { padding: 0 16px; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .blob.b1, .blob.b2, .blob.b3, #stars { animation: none; }
@@ -499,33 +496,44 @@ main { text-shadow: 0 1px 10px rgba(7, 4, 3, .75); }
 
   <section id="competences" class="etape">
     <div class="sec-head reveal"><h2>Compétences et formation</h2><p>Je code avec l'IA. Je ne suis pas développeur confirmé.</p></div>
-    <div class="skills">
-      <div class="reveal">
-        <h3 class="sub">IA</h3>
-        <div class="chips"><span class="hot">Claude Code</span><span>Rédaction de prompts</span><span>Automatisation</span></div>
-        <div class="list">
-          <div class="item"><div><strong>AI Fluency: Framework &amp; Foundations</strong><span>Anthropic Academy, 2026</span></div></div>
-          <div class="item"><div><strong>Claude 101</strong><span>Anthropic Academy, 2026</span></div></div>
-          <div class="item"><div><strong>AI Essentials</strong><span>Google</span></div></div>
+    <div>
+      <div class="bande reveal">
+        <h3>Hard skills</h3>
+        <div class="items">
+          <div class="item"><strong>IA</strong><span>Claude Code, automatisation</span><span class="preuve">5 projets construits avec Claude</span></div>
+          <div class="item"><strong>Web</strong><span>HTML/CSS/JS, GitHub, Supabase, Netlify</span><span class="preuve">Ce portfolio et l'appli Calé sont en ligne</span></div>
+          <div class="item"><strong>Design</strong><span>Figma, Canva, maquettes, adaptation mobile</span><span class="preuve">Calé fonctionne sur ordinateur et sur téléphone</span></div>
+          <div class="item"><strong>Commerce</strong><span>Négociation, devis, emailing, analyse des ventes</span><span class="preuve">5 campagnes envoyées à 13 000 clients</span></div>
+          <div class="item"><strong>Magasin</strong><span>Gestion de rayon, merchandising, stocks et commandes</span><span class="preuve">Plus de 200 références, +22 % de ventes à Noël</span></div>
+          <div class="item"><strong>Bureautique</strong><span>Excel avancé, Microsoft 365</span><span class="preuve">Relances de candidatures automatisées dans Excel</span></div>
         </div>
-        <h3 class="sub">Web</h3>
-        <div class="chips"><span>HTML/CSS/JS</span><span>GitHub</span><span>Supabase</span><span>Netlify</span></div>
-        <h3 class="sub">Design</h3>
-        <div class="chips"><span>Figma</span><span>Canva</span><span>Maquettes</span><span>Adaptation mobile</span></div>
       </div>
-      <div class="reveal" style="--d:.05s">
-        <h3 class="sub">Commerce</h3>
-        <div class="chips"><span>Relation client</span><span>Négociation</span><span>Emailing</span><span>Devis</span><span>Analyse des ventes</span><span>Encadrement d'équipe</span><span>Excel avancé</span></div>
-        <h3 class="sub">Formation</h3>
-        <div class="list">
-          <div class="item"><div><strong>Bachelor Management International (Bac+3)</strong><span>EM Normandie, Caen, reprise prévue en 2027-2028</span></div></div>
-          <div class="item"><div><strong>BTS Management Commercial Opérationnel</strong><span>2023-2026, au CNED depuis l'Autriche puis à l'Ecofac Caen</span></div></div>
-          <div class="item"><div><strong>Mémoire en cours</strong><span>Usages numériques et souveraineté de l'information en entreprise</span></div></div>
+      <div class="bande reveal">
+        <h3>Soft skills</h3>
+        <div class="items">
+          <div class="item"><strong>Relation client</strong><span class="preuve">Du conseil en magasin au suivi des clients jusqu'au contrôle des travaux</span></div>
+          <div class="item"><strong>Encadrement d'équipe</strong><span class="preuve">8 personnes en camping, puis 4 renforts saisonniers chez Carrefour</span></div>
+          <div class="item"><strong>Adaptabilité</strong><span class="preuve">2 ans en Autriche, avec l'accueil d'une clientèle internationale</span></div>
+          <div class="item"><strong>Autonomie</strong><span class="preuve">BTS commencé à distance, au CNED, depuis l'Autriche</span></div>
         </div>
-        <h3 class="sub">Langues</h3>
-        <div class="langs"><div><b>C2</b><span>Anglais</span></div><div><b>B1</b><span>Allemand</span></div><div><b>2 ans</b><span>en Autriche</span></div></div>
-        <h3 class="sub">En dehors du travail</h3>
-        <div class="chips"><span>Raid en montagne</span><span>Impression 3D</span></div>
+      </div>
+      <div class="bande reveal">
+        <h3>Formation</h3>
+        <div class="items">
+          <div class="item"><strong>Bachelor Management International (Bac+3)</strong><span class="preuve">EM Normandie, Caen, reprise prévue en 2027-2028</span></div>
+          <div class="item"><strong>BTS Management Commercial Opérationnel</strong><span class="preuve">2023-2026, au CNED depuis l'Autriche puis à l'Ecofac Caen</span></div>
+          <div class="item"><strong>Mémoire en cours</strong><span class="preuve">Usages numériques et souveraineté de l'information en entreprise</span></div>
+          <div class="item"><strong>AI Fluency: Framework &amp; Foundations</strong><span class="preuve">Anthropic Academy, 2026</span></div>
+          <div class="item"><strong>Claude 101</strong><span class="preuve">Anthropic Academy, 2026</span></div>
+          <div class="item"><strong>AI Essentials</strong><span class="preuve">Google</span></div>
+        </div>
+      </div>
+      <div class="bande reveal">
+        <h3>Langues et loisirs</h3>
+        <div class="items">
+          <div class="item"><strong>Anglais C2, allemand B1</strong><span class="preuve">2 ans en Autriche</span></div>
+          <div class="item"><strong>En dehors du travail</strong><span class="preuve">Raid en montagne, impression 3D</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -914,7 +922,28 @@ document.addEventListener('click', function (e) {
     'Données de Mars NASA (MOLA, Viking), Jaanga CC BY 4.0': 'Mars data from NASA (MOLA, Viking), Jaanga CC BY 4.0',
     "Lever de soleil sur l'horizon de Mars, tiré de l'intro du site": 'Sunrise over the horizon of Mars, taken from the site intro',
     "Je code avec l'IA. Je ne suis pas développeur confirmé.": 'I code with AI. I am not an experienced developer.',
-    'IA': 'AI', 'Rédaction de prompts': 'Prompt writing', 'Maquettes': 'Mockups', 'Adaptation mobile': 'Mobile layouts', 'Commerce': 'Sales',
+    'IA': 'AI', 'Commerce': 'Sales',
+    'Claude Code, automatisation': 'Claude Code, automation',
+    '5 projets construits avec Claude': '5 projects built with Claude',
+    "Ce portfolio et l'appli Calé sont en ligne": 'This portfolio and the Calé app are online',
+    'Figma, Canva, maquettes, adaptation mobile': 'Figma, Canva, mockups, mobile layouts',
+    'Calé fonctionne sur ordinateur et sur téléphone': 'Calé works on computers and phones',
+    'Négociation, devis, emailing, analyse des ventes': 'Negotiation, quotes, email campaigns, sales analysis',
+    '5 campagnes envoyées à 13 000 clients': '5 campaigns sent to 13,000 customers',
+    'Magasin': 'Retail',
+    'Gestion de rayon, merchandising, stocks et commandes': 'Shelf management, merchandising, stock and ordering',
+    'Plus de 200 références, +22 % de ventes à Noël': 'More than 200 products, +22% sales at Christmas',
+    'Bureautique': 'Office tools',
+    'Excel avancé, Microsoft 365': 'Advanced Excel, Microsoft 365',
+    'Relances de candidatures automatisées dans Excel': 'Job application follow-ups automated in Excel',
+    "Du conseil en magasin au suivi des clients jusqu'au contrôle des travaux": 'From in-store advice to following clients through to the final check of the work',
+    '8 personnes en camping, puis 4 renforts saisonniers chez Carrefour': '8 people at a campsite, then 4 seasonal staff at Carrefour',
+    "2 ans en Autriche, avec l'accueil d'une clientèle internationale": '2 years in Austria, welcoming international guests',
+    "BTS commencé à distance, au CNED, depuis l'Autriche": 'Started the BTS by distance learning (CNED) from Austria',
+    'Langues et loisirs': 'Languages and interests',
+    'Anglais C2, allemand B1': 'English C2, German B1',
+    '2 ans en Autriche': '2 years in Austria',
+    'Raid en montagne, impression 3D': 'Mountain trekking, 3D printing',
     'EM Normandie, Caen, reprise prévue en 2027-2028': 'EM Normandie, Caen, planning to resume in 2027-2028'
   };
   if (OFFRE) {
